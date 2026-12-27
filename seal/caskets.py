@@ -243,3 +243,40 @@ def splinters(p,u,s=1,seed=89,n=24,dir=1,fall=0):
                 blade((-68,-5),(71,-5),3.6,H)
                 blade((-51,3),(51,-1),4.18,K)
 
+
+@recorded
+def loose(i=0,sign=False):
+    """Splintered lid keeping two iron straps. Runs horizontally in x, top at y=-18."""
+    g=rnd(732+i)
+    P("M-196 -21 L-146 -14 -165 -22 -115 -17 -100 -23 152 -26 174 -14 221 -21 187 -9 204 2 159 7 149 22 -148 21 -187 12 -157 8 -210 -4 -144 -7Z",COAL,K,4.2)
+    F("M-176 -16 L153 -22 176 -13 153 -4 -131 1 -161 -7 -101 -11Z",H)
+    for j in range(11):
+        x=g.uniform(-170,100)
+        y=g.uniform(-17,13)
+        cut((x,y),(x+g.uniform(13,94),y-3),g.uniform(1.73,4.76),g,K if j%2 else M)
+    for m in [-1,1]:
+        with at(m*123,-1,1,-m*2):
+            P("M-13 -19 L-5 -28 9 -28 13 23 -11 22Z",K,G,1.36)
+            E(0,9,4,4,H)
+            blade((-6,-17),(-5,14),2.3,G)
+    if sign:
+        with at(4,0,.46):
+            E(0,0,64,61,K,H,4)
+            device(i,W)
+
+def ruins(st):
+    # Rubble and mortar are in world coordinates, shared by the fall and the flood.
+    with scenery():
+        for i in (5,4,3,2,1,0):
+            x,z=BAYS[i]
+            q=st.cam.pixel(x,0,z)
+            f=st.cam.ratio(x,z)
+            if out(q,361*f,192*f):continue
+            with at(*q,f):
+                rent((0,0),246,614+i,9,aspect=.22)
+                floor_shadow(0,3,1,178,21,.82)
+                block(74,-19,.81,-13)
+                with at(-46,-28,.86+(.17 if i in (0,1) else 0),(-1 if i%2 else 1)*(5+i)):
+                    loose(i,True)
+                block(-139,9,.53,5)
+
