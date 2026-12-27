@@ -1,42 +1,42 @@
 {
-  "decoded": 3453,
+  "decoded": 3474,
   "black": [],
   "white": [],
   "other_repeats": [],
   "max_uv_deviation": 0,
-  "name": "梁武锋vs神皇达里奥-封号.mp4",
-  "size": 258720546,
+  "name": "梁武锋vs神皇达里奥-封号-七棺篇V2.mp4",
+  "size": 258995938,
   "dimensions": [
     1920,
     1080
   ],
   "fps": 30,
-  "video_sec": "115.100000",
-  "audio_sec": "115.100000",
-  "audio": "SHA256=91fccd1639fe9d85370698bfd2a8f005cce89f5cb774c32920584beca6c9937d",
+  "video_sec": "115.800000",
+  "audio_sec": "115.800000",
+  "audio": "SHA256=e9f9cac2aba079b110b949a09a00d30e243dc721b83b116876ee4c34414d3b32",
   "all_pts_correct": true,
   "rostrum": {
     "first": 1812,
     "last": 1894,
     "frames": 83,
     "range_px": [
-      9.988,
-      5.183
+      9.985,
+      5.179
     ],
     "step_px": 1.3352,
     "acceleration_px": 0.3258,
     "max_tracking_error_px": 0.0463,
     "region_disagreement_px": 0.0265,
-    "zh_drift_px": 0.0011,
-    "ja_drift_px": 0.0013,
-    "brightness_jump": 0.3497,
+    "zh_drift_px": 0.0006,
+    "ja_drift_px": 0.0011,
+    "brightness_jump": 0.3499,
     "cut_difference": [
-      50.58,
-      46.7
+      47.92,
+      51.63
     ],
     "cut_deltas": [
-      33.0,
-      38.1
+      8.38,
+      5.3
     ]
   }
 }

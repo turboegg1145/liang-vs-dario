@@ -37,5 +37,8 @@ void main() {
     vec2 tap = (uv - .5 - shift/vec2(1280,720)) / scale + .5;
     vec3 c = scale > 1.0 ? sampleCel(tap) : textureLod(art,tap,0.).rgb;
     vec4 letters = textureLod(words,vec2(uv.x,1.-uv.y),0.);
-    frag = vec4(letters.rgb + (1.-letters.a)*c,1.);
+    // Lettering is drawn after the main monochrome pass. Neutralise the paper tint
+    // while the strokes are still premultiplied, including their antialiased edges.
+    float inkY = dot(letters.rgb,vec3(.2126,.7152,.0722));
+    frag = vec4(vec3(inkY) + (1.-letters.a)*c,1.);
 }
