@@ -679,15 +679,25 @@ def crossing(u):
             v.drag=(-21*k,-11*k)
 
 
-def shirtsleeve(p,z,m,elbow,wrist,kind='open',pitch=None,handed=1,magnify=1,bank=0):
+def shirtsleeve(p,z,m,elbow,wrist,kind='open',pitch=None,handed=1,magnify=1,bank=0,folded=False):
     shoulder=add(p,rot((152*m*z,181*z),bank))
     # End the black sleeve above the elbow. Remaining forearm is articulated.
-    limb((shoulder,elbow,wrist),0,1.71*z,1,kind,(1.05,1.04,1.24*magnify),handed,pitch)
+    if folded:
+        w1,w2,w3=1.71*z*1.05,1.71*z*1.04,1.71*z*1.24*magnify
+        with cone(shoulder,elbow,w1*handed,w2*handed):
+            upper(1)
+    else:
+        limb((shoulder,elbow,wrist),0,1.71*z,1,kind,(1.05,1.04,1.24*magnify),handed,pitch)
     with cone(shoulder,elbow,z*handed,z*handed):
         P("M-35 -53 Q-12 -104 38 -86 L74 -85 61 -37 66 -10 63 33 72 83 40 72 27 76 -8 66 -42 41Z",K,K,4.51)
         F("M-27 -39 L14 -78 52 -69 7 -66 57 -52 30 -51 54 -39 12 -54Z M57 12 L33 42 60 35 54 58 13 39Z",COAL)
         qink((58,-81),(51,-27),(65,63),2.8,ASH)
         blade((-17,-65),(23,-87),4.1,H)
+    if folded:
+        # The near forearm cuts in front of the sleeve when the elbow bends back.
+        with cone(elbow,wrist,w2*handed,w3*handed):
+            fore(1)
+        grip(kind,False,elbow,wrist,w3,handed,pitch)
 
 def click(u):
     arrive=S(u,-.12,.54)
@@ -872,6 +882,34 @@ def doorway(track,z,bottom,bank,open0=1,light=1):
                 blade((-123,-426),(-90,-589),7,H)
     return st
 
+# Two standing contact poses. Keep his cheek just outside the white cap.
+CATCH=pose((73,-144),(125,-210,13),(133,-117,187,-60,225,-124),(-1,-146,51,-67,196,-127),
+           (121,53,149,176,0),(-83,98,-109,172,9),203)
+CLASP=pose((58,-151),(93,-225,17),(129,-129,214,-70,223,-159),(-9,-151,57,-89,197,-120),
+           (92,103,122,185,0),(-72,86,-141,184,0),212)
+
+def pivot_feet(st,p,z,t,turn):
+    # The outside foot steps round the fixed inside shoe. As weight changes,
+    # the old pivot foot can swing through. No change of leg length with camera depth.
+    for m in (1,-1):
+        start,stop=(1.12,1.84) if m==1 else (1.58,2.19)
+        tip=S(t,start,stop)
+        step=B(t,start,stop)
+        slide=S(t,2.35,2.84) if m==1 else S(t,2.67,3.07)
+        heel=st.pt(mix(123+62*m,-203-61*m,tip)-156*slide,
+                   -28-(52 if m==1 else 27)*step-37*B(slide,0,1))
+        hip=shift(p,m*(31-62*turn)*z,214*z)
+        knee=ik(hip,heel,114*z,118*z,-m*cos(pi*tip))
+        for j,(a,b) in enumerate(((hip,knee),(knee,heel))):
+            size=(.64 if j==0 else .54)*z
+            with cone(a,b,size,.9*size):
+                P("M-18 -42 Q10 -57 72 -40 L95 -43 113 -27 117 30 102 49 76 41 34 47 -19 41Z",D,K,5.2)
+                F("M-5 -35 L34 -45 16 -36 92 -32 97 5 61 -10 74 1 35 6 87 24 39 37 -21 38Z",K)
+                I("M24 39 L74 28 47 18 M91 -32 L75 -29",2.19,COAL)
+                blade((91,-40),(48,-32),2.57,ASH)
+        with at(*heel,-1.07*z if tip>.57 else 1.07*z,18*step*m,1.07*z):
+            shoe(0)
+
 def embrace(u):
     if u<1.14:
         welcome(u)
@@ -883,34 +921,43 @@ def embrace(u):
     turn=S(t,1.04,2.22)
     leave=S(t,2.39,2.98)
     bright=S(t,1.91,2.81)
-    z=1.38-.29*run+.28*cushion+.08*turn
-    st=doorway(-124+122*turn,z,753-72*run+63*cushion,5-8*turn,.85+.15*turn,bright)
+    close=S(t,.17,.56)*(1-S(t,1.4,2.13))
+    z=1.38-.29*run+.64*close+.08*turn
+    st=doorway(-124+156*run-34*turn,z,753-72*run+263*close,5-8*turn,.85+.15*turn,bright)
     pivot=turn*pi
     cx=123*cos(pivot)-81*turn-146*leave
-    czoom=z*.536*(1+.35*sin(pivot))
-    cy=-454-17*sin(pivot)
+    czoom=z*.536
+    cy=-454+16*cushion+12*sin(pivot)
     p=st.pt(cx,cy)
-    # Dario's head comes to rest under the far shoulder. His knees load before the pivot.
-    offset=-457+308*run+144*turn
-    press=B(t,.37,1.68)
-    q=key(t,(0,RUN),(.48,HOOK),(.84,BEND),(1.47,KNEEL),(2.08,ORDER),(2.56,WAIT),(2.96,BACK))
-    d=st.guy(1,offset,q,y=-19*B(t,.02,.44),flip=1,turn=2 if t<1.53 else 0,
-        r=-6+4*turn,broken=1,level=3,wind=(-316+171*turn,97*press),
-        gear=('open','claw'),blink=.92*press,smile=.5*press,anger=.44+bright*.48,gaze=-8*turn)
-    b1=d.point((53,-123))
-    if t<1.77:
-        d.lock(0,L(d.wrist(0),shift(p,52*z,185*z),run),1)
-        d.lock(1,L(d.wrist(1),shift(p,-79*z,208*z),run),-1)
-    bank=8-15*turn
+    # Stand, lean into the shoulder, close both arms, change weight and let go.
+    press=S(t,.39,.74)*(1-S(t,1.19,1.62))
+    offset=-457+342*run+29*press+110*turn
+    q=key(t,(0,RUN),(.47,CATCH),(.75,CLASP),(1.25,CLASP),(1.63,CATCH),
+          (2.08,ORDER),(2.56,WAIT),(2.96,BACK))
+    d=st.guy(1,offset,q,y=-19*B(t,.02,.44),flip=1,turn=1 if t<1.53 else 0,
+        r=-6*(1-run)-2*turn,broken=1,level=3,wind=(-316+171*turn,81*press),
+        gear=('open','claw'),blink=.9*press,smile=.52*press,anger=.24+bright*.73,gaze=-8*turn)
+    active=run*(1-S(t,1.32,1.86))
+    for j,(fx,s) in enumerate(((29,-1),(-228,1))):
+        shoe0=st.pt(fx,-27-24*B(t,.18,.51)*j)
+        d.plant(j,L(d.foot(j),shoe0,active),s,d.q[4+j][-1]*(1-active))
+    b1=d.point((4,-109))
+    for i,(dx,dy) in enumerate(((41,144),(-33,191))):
+        point=L(d.wrist(i),shift(p,dx*z,dy*z),active)
+        a=d.point(d.q[i+2][0])
+        if dist(a,point)>244*z:point=plus(a,unit(a,point),244*z)
+        d.lock(i,point,1)
+    pivot_feet(st,p,z,t,turn)
+    bank=6-13*turn-15*active
     # Back arm passes behind him, near arm crosses in front of the mantle.
     def friend():
-        witness(5,p,czoom,.71-.59*cushion,-1 if turn<.55 else 1,bank,-12+23*turn,pants=True)
+        witness(5,p,czoom,.71-.59*cushion,-1 if turn<.55 else 1,bank,-4+14*active+14*turn)
         if turn<.31:
-            shirtsleeve(p,czoom,1,shift(p,121*z,223*z),shift(p,26*z,308*z),'guard',139,1,.9,bank)
+            shirtsleeve(p,czoom,1,shift(p,135*z,201*z),shift(p,21*z,205*z),'guard',174,1,.85,bank)
         else:
-            shirtsleeve(p,czoom,-1,shift(p,-116*z,230*z),shift(p,-144*z,335*z),'guard',102,1,.9,bank)
+            shirtsleeve(p,czoom,-1,shift(p,-129*z,184*z),shift(p,-111*z,270*z),'guard',94,1,.87,bank)
     if turn<.31 or turn>.66:friend()
-    d.draw()
+    d.draw(armover=False)
     if .31<=turn<=.66:
         # For four frames the back of his black shirt turns through camera.
         with at(*p,czoom,bank):
@@ -920,14 +967,14 @@ def embrace(u):
             P("M-91 7 Q-112 -101 -12 -117 Q80 -122 103 -34 L136 4 78 -2 61 -32 54 -2 18 1Z",SALT,K,4)
             qink((-62,-82),(1,-73),(74,-94),4,M)
     chainlink(d.wrist(0),st.pt(110*turn-87,0),9,67,1)
-    paw=shift(b1,46*z*cos(pivot),-15*z)
+    paw=shift(b1,42*z*cos(pivot),18*z)
     # Pat, lift, pat. A final pinch straightens the collar on his way out.
     pat=B(t,.49,.89)+B(t,.89,1.28)
-    paw=shift(paw,-6*pat*z,-61*pat*z)
+    paw=shift(paw,-21*pat*z,-37*pat*z)
     if turn>.53:
-        paw=L(paw,shift(d.head(),-121*z,92*z),S(turn,.53,1))
+        paw=L(paw,shift(d.head(),-88*z,116*z),S(turn,.53,1))
     wrist=L(shift(p,-174*z,276*z),paw,S(t,.03,.44))
-    wrist=shift(wrist,-172*leave*z,88*leave*z)
+    wrist=shift(wrist,(-166*leave+83*leave*leave)*z,145*leave*z)
     m=-1 if turn<.49 else 1
     shoulder=add(p,rot((152*m*czoom,181*czoom),bank))
     span=233*czoom
@@ -936,12 +983,12 @@ def embrace(u):
     elbow=ik(shoulder,wrist,span,span*.98,m)
     if m>0:
         # Foreshortening as the elbow points towards the lens on the collar tug.
-        elbow=shift(p,(28+80*leave)*z,(209+58*leave)*z)
+        elbow=shift(p,(83+54*leave)*z,(200+25*leave)*z)
     if .31<=turn<=.66:
         wrist=shift(p,144*m*z,245*z)
         elbow=shift(p,183*m*z,173*z)
-    pitch=(198-23*pat) if m<0 else (-28+52*leave)
-    shirtsleeve(p,czoom,m,elbow,wrist,'pinch' if turn>.84 and leave<.71 else 'guard',pitch,m,1.04,bank)
+    pitch=(196-23*pat) if m<0 else (-23+112*leave)
+    shirtsleeve(p,czoom,m,elbow,wrist,'pinch' if turn>.84 and leave<.71 else 'guard',pitch,m,1.04,bank,folded=(m>0))
     if turn>.75 and leave<.54:
         q=shift(d.head(),-61*z,87*z)
         with at(*q,.63*z,11-25*B(t,2,2.65)):fur(17)

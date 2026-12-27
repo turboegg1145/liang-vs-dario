@@ -91,7 +91,8 @@ def undertow(u):
             bleed(p,t,1.31,-86+83*j,K,413+j)
             steam(p,max(0,t)*PERIOD,1.3,j*663,71+j,13)
         if t<.65:racing(p,127,K,.78+t*.7)
-    leaves(v.t,17,-248,922,1)
+    # Continue the same depth plane and seed on both sides of the chunk boundary.
+    leaves(v.t,15,-248,922)
 
 def recoil(u):
     # Front-on staccato left, duck and counter; the other hand holds the seal.
