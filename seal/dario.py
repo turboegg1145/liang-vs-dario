@@ -103,6 +103,16 @@ def rim(p,edge,shine=0,broken=0):
 
 def lip(x,y,s,smile,open,bite,angle=0):
     with at(x,y,s,angle,s):
+        if smile < -1.38 and open<.05:
+            # Both corners fall together once the charge has been turned back upon him.
+            F("M-64 22 L-52 8 -21 -3 13 -4 42 2 59 17 40 14 0 13 -26 17Z",SOFT)
+            brush([(-62,21),(-52,13),(-29,4),(-7,3),(15,2),(43,8),(59,18)],6.9)
+            blade((-60,26),(-68,14),4.3)
+            blade((63,12),(60,25),4.8)
+            qink((-39,16),(-2,10),(41,15),3.7,W)
+            qink((-38,22),(1,14),(29,21),3.8,SMOKE)
+            nib(4,22,-22,7,1.26,6,4.,SMOKE)
+            return
         a=9*smile
         top=[(-61,1),(-55,-3),(-30,-7),(-12,-5),(-2,-3),(16,-6),(39,-6-a*.4),(57,-4-a),(65,-7-a)]
         space=56*open
