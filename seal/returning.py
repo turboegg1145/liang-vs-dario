@@ -2,7 +2,7 @@
 from arena import *
 from retrieve import dogside,run_dog,headon,dogbody,canine_leg
 from bench import victim
-from deluge import tide
+from deluge import tide,shoulder_throw
 
 def rescue(b):
     u=b-236.62
@@ -84,31 +84,9 @@ def returning(b):
 
 
 def undertow(u):
-    k=punch((u-1.193)*.76)
-    a=uat(u,.04,1.23)
-    fall=-752*(1-a*a)
-    st=Stage(-23+24*k,.734+.387*a-.378*k,525+68*a+fall*-.42,301,23-36*a,4,.68,air=min(340,-fall*.48))
-    if a<1:tide(720+330*a,u*.54,8,0,-1)
-    with st.flat():
-        p=(30,-36)
-        if k>0:
-            crater((0,0),469*k,.33,411)
-            rent(p,809*k,37,19,aspect=.41)
-        # The rotation resolves into a throw over Liang's right shoulder.
-        ang0=-187*(1-a)
-        with at(0,fall-209,1,ang0):
-            d=victim(between(a,.08,.95,ROCK,DOWN),222,19+58*a,1,11-29*(1-a),turn=2,gear=('claw','fist'))
-            l=Actor(0,-278,21,between(a,0,.95,UP,SLAM),1.06,1,-6,True,level=4,turn=2,gear=('open','claw'),rage=1,wind=(-172,-134))
-            c=(16,9+112*a)
-            d.lock(1,(16,111*a),1)
-            l.lock(1,shift(c,-48,-16),1)
-            d.draw(shout=.84);l.draw(bite=.93)
-            if a<.87:swing(c,489,-46,182,a,46,.88,43)
-    p=st.pt(15,-71)
-    if u<1.21:
-        dashlines(84,94,.96,K)
-        v.center=p;v.drag=(1,41*B(u,.38,1.224))
-    else:
+    st=shoulder_throw(u)
+    p=st.pt(17,-73)
+    if u>=1.21:
         t=u-1.218
         buckle(p,t,1.64,87,147,.82,1.03,True)
         for j in [-1,1]:
@@ -116,7 +94,8 @@ def undertow(u):
             bleed(p,t,1.31,-86+83*j,K,413+j)
             steam(p,max(0,t)*PERIOD,1.3,j*663,71+j,13)
         if t<.65:racing(p,127,K,.78+t*.7)
-    leaves(v.t,13,-248,922,1)
+    leaves(v.t,17,-248,922,1)
+
 def recoil(u):
     # Front-on staccato left, duck and counter; the other hand holds the seal.
     z=1.16+.36*B(u,.29,1.91)
