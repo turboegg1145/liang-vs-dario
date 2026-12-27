@@ -1,29 +1,45 @@
 """The black ledger breaks. Six signed leaves orbit the two fighters."""
 from arena import *
-from writ import gallery,page3,device,column,leaf
+from writ import gallery,page3
+from caskets import BAYS,aisle,seat,emergence
 from iconostasis import aureole
 from stone import planview
 def hush_again(b):
     u=b-145.5
-    k=S(u,.4,1.91)
-    x=416+197*k
-    y=225+76*k
-    z=1.27+.51*B(u,.04,2.31)
-    sky_shot(0,u,9-11*k,.27)
-    aureole(x,y+32,218+101*k)
-    bust(0,x,y,z,4-17*k,0 if u<1.52 else 1,3,look=5*k,shine=1-S(u,.35,.94),lid=1-S(u,.11,.8),clothes=1,beast=.56)
-    angle=-3+31*S(u,1.11,2.31)
-    vx=x+27*k+122*S(u,1.04,2.33);vy=y+z*44+477*S(u,.87,2.22)
-    with at(vx,vy,z*1.57,angle):
+    # The last frame of the engraving and the first live hand register.
+    k=S(u,.19,1.85)
+    x=405+194*k
+    y=214+117*k
+    z=1.24+.47*B(u,.04,2.53)
+    sky_shot(0,u,1-8*k,.32)
+    aureole(x+4,y+20,216+112*k)
+    bust(0,x,y,z,-3-6*k,0 if u<1.52 else 1,3,look=.6+5*k,shine=.31+.67*B(u,.01,.88),
+         lid=.08+.92*B(u,0,.67),anger=.74,clothes=1,beast=.18+.34*k)
+    j=S(u,1.12,2.29)
+    angle=-2+32*B(u,1.04,2.1)-18*j
+    vx=x+2+201*j
+    vy=y+z*42+211*B(u,.78,2.33)-136*j
+    with at(vx,vy,z*1.532,angle):
         with at(-216,-134):hushhand()
-    leaves(v.t,42,-343,64)
-    if u<.49:
-        rect(-20,-20,1312,762,alpha(K,.58*(1-S(u,0,.41))))
-    if u>1.38:
-        chainlink((1412,-73),(1576-1951*S(u,1.16,2.7),482),36,127-89*k,1)
-        v.drag=(-16*S(u,1.57,2.36),4)
+    leaves(v.t,33,-343,64)
+    if u<.59:
+        from iconostasis import woodcut
+        f=S(u,-.07,.59)
+        dx=938*f
+        # Carry the right half of the same plate away with the passing chain.
+        with at(dx,-83*f,1.0+f*.08,4*f):
+            with clip("M521 -145 Q658 115 722 356 L834 799 1444 799 1444 -155Z"):
+                woodcut()
+            chainlink((454,-308),(932,978),36+9*f,131,1,11,True)
+        v.drag=(7*B(u,0,.6),-2)
+    if u>1.02:
+        # A loose bight swings back towards the raised finger.
+        h=S(u,1.09,2.4)
+        chainlink((1564,168),(1450-1555*h,654-238*h),27,118-58*k,1)
+        v.drag=(-11*S(u,1.4,2.27),4)
     v.center=(x,y)
     glare(x+63,y-4,S(u,.58,1.29),.93,-13)
+
 def chainstop(b):
     u=b-147.63
     abstract((652,355),961,False,1.11,127)
@@ -97,83 +113,117 @@ def shelf(b):
         steam(shift(p,0,172),(u-.62)*PERIOD,1.4,-161,23,12,173)
         leaves(v.t,round(44+62*k),-333,613)
         for i in range(6):
-            s=pol(*p,316*B(u,.68,4.6)+133*k,1.83+i*1.03+.8*k)
-            page3(s,.46+.18*k,i,.71*u+i,72*i+65*u)
+            a=1.83+i*1.03+.8*k
+            pt=pol(*p,316*B(u,.68,4.6)+133*k,a)
+            page3(pt,.46+.18*k,i,.71*u+i,72*i+65*u)
     buckle(p,u-.73,1.53,21,414,.92,.86)
     if u>2.36:jerk(u,2.54,st.pt(161),.73,104)
-    if u>2.89:wipe(uat(u,2.95,3.71),18,W)
+    if u>1.78:
+        chainlink((-210,826),d.wrist(),10,50-30*k,1)
+    if u>3.04:
+        v.drag=(-17*B(u,3.04,3.49),16*B(u,3.04,3.49))
 
 def tribunal(b):
     u=b-157.84
-    t=uat(u,0,3.37)
-    f=.54+.68*S(t,.25,1.06)
-    p=(607+43*t,384-43*t)
-    planview((42,117),-24+181*t,f,p,.18)
-    with at(*p,f,127*t):
-        crater((0,0),315,.83,619)
-        with at(-15,-7,.71):
-            rings(0,0,553,.83*u,11,610,K)
-        d=Actor(1,0,32,between(u,0,2.36,DOWN,KNEEL),1,1,22+51*t,True,turn=0,gear=('open','claw'),broken=1,level=3,wind=(-301,252))
-        d.draw()
+    # A taut line drags the six liberated sheets off the broken shelf.
+    # Only the sheets move around the prisoner. The courtyard has a fixed axis.
+    k=S(u,.16,2.03)
+    h=S(u,1.82,3.46)
+    p=(619+82*h,342-132*h)
+    f=.79-.25*k+.18*h
+    planview((25,52),-11,f,p,.18)
+    with at(*p,f,-11):
+        crater((0,45),315,.83,619)
+        for s in (-1,1):
+            rubble(204*s,-175,.97,392+s,17,43,3,.6)
+    a=Actor(1,*shift(p,-56*k,32),key(u,(0,KNEEL),(.82,BACK),(1.67,DOWN),(2.45,KNEEL),(3.38,WAIT)),
+            f*1.09,1,-27+21*k,True,turn=1,gear=('open','claw'),broken=1,level=3,wind=(-305,-59))
+    end=(365-667*h,856+369*h)
+    hand=shift(p,-47-143*k,37+95*k)
+    a.lock(1,hand)
+    deck=[]
     for j in range(6):
-        a=j*tau/6+.36+2.4*t
-        x,y=pol(*p,263+66*sin(3.6*t),a)
-        page3((x,y),.64+.46*t,j,u*2.97+j*.45,degrees(a)+92)
-    leaves(v.t,85,-79,684)
-    v.center=p;v.blur=.035+.069*S(u,2.51,3.46)
-    jerk(u,.37,p,.73,18)
+        theta=2.63+j*tau/6+1.79*k
+        x,y=pol(*p,281+28*sin(j+u),theta)
+        drag=S(u,1.23+.129*j,2.83+.083*j)
+        q=L(L((x,y),shift(p,-264+j*39,271),drag),L(hand,end,.86-.062*j),drag)
+        deck.append((q,j,theta,drag))
+    for layer in [-1,1]:
+        for pt,j,theta,drag in deck:
+            if (pt[1]-p[1])*layer<0:continue
+            page3(pt,.67+.57*drag,j,(1-drag)*(1.33*u+j*.85)+.81*drag,degrees(theta)*(1-drag)+21)
+        if layer<0:
+            a.draw()
+            chainlink(hand,end,13+14*h,73*(1-k)+19,1)
+    if u>1.34:
+        for j in range(7):
+            q=L(hand,end,((u-1.34)*.88+j*.135)%1)
+            blade(shift(q,36*j-86,-74),shift(q,-11*j,114),3+j%3,W)
+    leaves(v.t,43,-179,684)
+    v.center=hand;v.blur=.035+.095*S(u,2.89,3.37)
+    jerk(u,.65,hand,.86,63)
+    v.etch+=.24
+
 def summoner(b):
     u=b-161.11
-    f=S(u,.41,2.17)
-    st=gallery(-67,1.49-.65*f,617,287,1.39,19-23*f)
-    a=st.guy(0,-145,brace(key(u,(0,SIT),(.66,WAIT),(1.69,ARMED),(2.81,UP)),153),level=3,turn=1,wind=(-361,-154),gear=('open','open'),arms=(1.22,1.22),rage=.86,blink=1-S(u,.51,1.12),flash=1-S(u,.32,1.08))
-    p=a.wrist(1)
-    q=a.wrist(0)
-    for i in range(6):
-        theta=i*tau/6+u
-        n=74+153*f
-        pt=pol(*L(q,p,.56),n,theta)
-        pt=shift(pt,148*f,-304*S(u,1.73,2.88))
-        page3(pt,.31+.26*f,i,.76*u+i*.54,degrees(theta))
-    if u>.57:swing(a.ribs(),299,-122,267,uat(u,.62,2.34),34,.8,-38)
+    f=S(u,.34,2.17)
+    st=gallery(-67,1.26-.42*f,746-127*f,328-45*f,1.39,9-12*f)
+    a=st.guy(0,-145,brace(key(u,(0,SIT),(.42,BACK),(1.23,HOOK),(1.73,UP),(2.48,STRETCH),(2.91,BEND)),153),
+        level=3,turn=1,wind=(-361,-154),gear=('fist','open'),arms=(1.24,1.31),
+        rage=.86,blink=1-S(u,.51,1.12),flash=1-S(u,.32,1.08))
+    p=a.wrist(1);q=a.wrist(0)
+    chainlink(q,(1551,-13+613*f),13,33+228*B(u,.24,2.9),1)
     a.draw()
+    for i in range(6):
+        cp=shift(p,16*(i-2),-52+14*i)
+        catch=S(u,.08*i-.56,.87+.071*i)
+        depart=S(u,1.55+.09*i,2.67+.089*i)
+        origin=shift(q,917,-236-45*i)
+        pt=L(origin,cp,catch)
+        end=(1774-143*i,934+33*i)
+        mid=shift(p,424+31*i,-214-44*i)
+        pt=L(L(pt,mid,depart),L(mid,end,depart),depart)
+        scale=.51+.94*depart if i%2 else .54+.33*depart
+        page3(pt,scale,i,(1-catch)*(i*.2+1.37)+depart*4,-23+i*8+64*depart)
+        if .15<depart<.76:blade(shift(pt,-138,-78),pt,4,W)
+    swing(a.ribs(),310,42,-139,uat(u,.51,1.69),23,.85,-26)
+    swing(a.ribs(),359,-119,17,uat(u,1.68,2.49),49,.84,-21)
     leaves(v.t,53,-326)
-    jerk(u,1.63,q,.9,-85)
-    if u>1.67:
-        bleed(p,u-1.64,.97,-77,K,414)
-        v.center=q;v.blur+=.073*S(u,2.35,2.87)
+    jerk(u,1.63,p,.89,-65)
+    if u>1.76:
+        bleed(p,u-1.77,.91,12,K,414)
+        v.center=q;v.blur+=.06*S(u,2.4,3.07)
+
 def falling_prints(b):
     u=b-164.06
-    t=uat(u,0,3.98)
-    z=1.77-1.34*punch(t/.91)
-    skyfield(.27*u,.4,22-37*t)
-    v.sun=(643,282,218)
-    x,y=604,325
-    # The summons grow into pillars. Only the near leaves rotate across him.
-    floor_shadow(640,565,z,174,28,.78)
-    E(634,565,678,34,K)
-    rings(x,y,293-169*t,u,9,378,W)
-    a=Actor(1,x,565+114*max(z-1,0),between(t,.1,.86,KNEEL,BLOCK),z,-1,13*t,False,turn=1,gear=('guard','claw'),level=3,wind=(-277,-82),broken=1,shout=t,anger=1)
-    for j in range(6):
-        u1=u-.26*j
-        dx=(-1 if j%2 else 1)*(201+149*(j//2))
-        yp=574-1540*(1-S(u1,.36,1.83))
-        with at(650+dx,yp,.45+.22*(j//2),-dx/31):
-            column(j)
-        if u1>1.77:chips((650+dx,553),u1-1.83,.61,99+j,21)
-        jerk(u1,1.83,(650+dx,553),.41,86,.39)
-    a.draw()
-    leaves(v.t,67,-206,636)
-    g=rnd(451)
-    for i in range(25):
-        y=(-g.uniform(0,810)+1200*u)%930-110
-        x=g.choice((-1,1))*g.uniform(175,710)+634
-        blade((x,y),(x+12,y-421),g.uniform(1,8),W)
-    if u>2.86:
-        z=.74+8.51*S(u,2.87,4.27)
-        p=(104+518*S(u,2.76,3.78),735-381*S(u,2.81,3.67))
-        page3(p,z,0,(1-S(u,2.9,3.74))*2.33,-34+45*S(u,2.85,3.86))
-        v.center=p;v.blur=.071*S(u,3.46,4)
+    reveal=S(u,.02,2.21)
+    approach=S(u,2.98,4.49)
+    # The first leaf stops on the left foreground brick. Dolly back along
+    # the path between the rows, ending on the very same door opening.
+    z=1.45-.69*reveal+.58*approach
+    st=aisle(-527*(1-reveal)-432*approach,z,514+74*reveal+61*approach,258+54*reveal,7*(1-reveal)-6*approach)
+    seat(st,6,0,False,.86)
+    for i in [4,5,2,3,0,1]:
+        x,y,s=st.cam.foot(*BAYS[i])
+        h=u-(.19,.53,.82,1.11,1.39,1.59)[i]
+        if out((x,y),235*s,862*s):continue
+        emergence(i,(x,y),s,h,.39*S(u,2.94,3.86) if i==0 else 0)
+    q=key(u,(0,KNEEL),(.54,BLOCK),(1.34,ORDER),(2.53,WAIT),(3.17,RUN),(4.16,HOOK))
+    offset=-37-281*approach
+    d=st.guy(1,offset,q,r=-2*approach,turn=1 if u<2.87 else 2,gear=('guard','open'),
+            level=3,wind=(-277,-82),broken=1,shout=B(u,1.26,2.83),anger=1)
+    if u>3.02:
+        p=st.cam.pixel(-541,346,-208)
+        d.lock(1,L(d.wrist(),shift(p,38,7),S(u,3.03,4.11)))
+        swing(d.ribs(),207,-23,-159,uat(u,3.21,4.12),23,.68)
+    chainlink(d.wrist(0),st.pt(offset+218,-8),8,53,1)
+    d.draw()
+    leaves(v.t,43,-206,636)
+    v.etch+=.28
+    v.fury+=.15
+    v.center=st.cam.pixel(-493,355,-208)
+    v.blur+=.021*B(u,3.27,3.89)
+
 def petition(b):
     if b<147.63:hush_again(b)
     elif b<149.72:chainstop(b)
