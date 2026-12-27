@@ -1,0 +1,37 @@
+# Local reference material, render caches and review exports
+/.work/
+/refs/
+/试听/
+*.mp4
+*.mkv
+*.mov
+*.webm
+*.mp3
+*.m4a
+*.flac
+*.wav
+*.aac
+*.ogg
+*.zip
+*.7z
+*.tar
+*.tar.gz
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.gif
+
+# Python and local tools
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
