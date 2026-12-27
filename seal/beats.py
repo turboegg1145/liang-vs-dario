@@ -2,7 +2,8 @@
 FPS=30
 PERIOD=60/141
 ZERO=1.25
-LENGTH=3453
+SCORE_FRAMES=3453
+LENGTH=SCORE_FRAMES+21  # let the last broken link settle after the music dies away
 def when(b):return ZERO+b*PERIOD
 def beat(t):return (t-ZERO)/PERIOD
 def frame(t):return round(t*FPS)

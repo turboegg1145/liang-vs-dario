@@ -1,7 +1,7 @@
 """The last appeal. Once the stamp is returned, the same hand tries to keep it off the page."""
 from arena import *
 import clawd
-from iconostasis import aureole
+from signet import block
 
 def return_to_sender(u):
     f=frame(v.t)-tick(236.62)-34
@@ -97,93 +97,132 @@ def four(u):
     v.etch=1.32;v.fury=.46
 
 
-def no_return(u):
-    # Sprint back along the portico. The bench remains planted 720 units from origin.
-    t=uat(u,0,3.98)
-    k0=S(u,.92,1.58)
-    k1=S(u,1.75,3.27)
-    k2=S(u,3.07,3.96)
-    x=-818+651*punch(min(.7,t)*1.6)+569*k1+76*k2
-    y=264+37*k0+589*k1+236*k2
-    tr=(x+y)*.5
-    z=.899+.32*k0-.39*k1+.18*k2
-    st=Stage(tr,z,620+25*k0+82*B(u,1.49,3.25),358,7-19*k0+18*k2,4,.64)
-    p=st.pt(768,-167)
-    with st.flat():
-        rent((84,6),587,871,13,aspect=.34)
-        rent((903,-7),387,451,12,aspect=.38)
-        crater((134,-8),158,.33,624)
-    phase=(x+847)/291
-    q0=interpolate(sprint(phase),key(u,(.61,RUN),(1.03,HOOK),(1.42,STRETCH),(1.94,AXE),(2.47,KICK),(2.91,RUN),(3.43,JUMP),(3.93,SLAM)),S(u,.41,1.04))
-    q1=key(u,(0,WAIT),(.79,BACK),(1.26,BLOCK),(1.59,ROCK),(1.92,HOOK),(2.29,BLOCK),(2.69,FLUNG),(3.32,ROCK),(3.87,KNEEL))
-    a=st.guy(0,x,q0,y=-159*B(u,1.73,2.82)-224*B(u,2.94,3.93),level=4,turn=2,stage=2,gear=('fist','claw'),arms=(1.11,1.2),frontleg=0 if u>2.03 else -1,armover=False,wind=(-441,-113),rage=.84,bite=.97)
-    d=st.guy(1,y,q1,y=-236*B(u,2.35,3.81),level=3,broken=True,turn=2,gear=('guard','none'),armover=False,wind=(-462,39),shout=.74)
-    hand=key(u,(0,(-153,-388)),(.92,(-116,-356)),(1.91,(-61,-464)),(2.69,(87,-351)),(3.52,(-193,-497)),(4.06,(-326,-304)))
-    w=shift((d.x,d.y),hand[0]*z,(hand[1]+q1[6])*z)
-    angle=key(u,(0,14),(1.17,-34),(1.64,29),(2.85,53),(3.88,7))
-    d.lock(1,w,-1)
-    target=shift(d.head(),-43*z,7*z)
-    if 1<u<1.76:
-        a.lock(1,L(a.wrist(),shift(target,-71*z,10*z),B(u,1.0,1.77)),1)
-    slant=shift(d.ribs(),-86*z,41*z)
-    if 2.1<u<2.73:
-        a.plant(0,L(a.foot(0),slant,B(u,2.1,2.73)),-1,-18)
-    if u>3.23:a.lock(1,L(a.wrist(),shift(w,-76*z,-37*z),S(u,3.25,3.85)),1)
-    d.draw()
-    with at(*w,z,angle):
-        hold_seal(0,98,1,0,1)
-    a.draw()
-    for p0,t0,s0,ang0,s1 in [(target,1.37,1.05,12,141),(slant,2.377,1.31,-9,178),(w,3.74,1.13,86,19)]:
-        buckle(p0,u-t0,s0,ang0,s1,.76,0)
-    # Slab held level to the same ground plane. It is in front of their legs.
-    if p[0]-486*z<1310:desk(*p,z,1)
-    if u<1:
-        steam(st.pt(x-81),u*.19,.72,-486,318,7)
-        dashlines(-7,77,.91)
-    elif u<2.88:
-        swing(st.pt(x-21,-264),396*z,183,399,uat(u,1.69,2.94),33,.38,-39)
+def catchhand():
+    """Heel takes the weight at (-73,0), fingers under the stone, thumb over the lip."""
+    P("M-113 -18 Q-99 -21 -81 -12 L-54 -5 -26 -3 -14 11 -30 25 -79 25 -108 15Z",BONE,K,2.81)
+    F("M-113 -11 L-92 1 -63 14 -41 14 -22 20 -65 24 -92 19 -108 16Z",G)
+    for j in range(4):
+        y=4+j*5
+        digit([(-48,y),(-17-j*4,y+2),(11-j*9,y-1),(28-j*11,y-7+j*.7)],6-.29*j)
+    digit([(-92,-6),(-83,-27),(-63,-32),(-42,-28)],10)
+    I("M-95 8 Q-74 -4 -62 -4 M-78 17 L-59 10 -45 9 M-85 13 L-68 7",1.51)
+    blade((-100,8),(-82,15),3.2,ASH)
+
+def torque(f):
+    # World x,y are floor coordinates relative to the centre of the same 603-unit desk.
+    # Nothing, including a cut, can move the contact point with respect to either wrist.
+    a=S(f,3253,3263)
+    catch=B(f,3263,3271)
+    wind=B(f,3274,3298)
+    pull=S(f,3275,3294)
+    back=S(f,3293,3306)
+    x,y,r=key(f,(3241,(335,-301,-18)),(3247,(310,-426,-13)),
+        (3253,(248,-509,3)),(3257,(214,-465,25)),(3263,(244,-233,39)),
+        (3266,(240,-222,37)),(3272,(235,-235,39)),(3277,(235,-240,41)),
+        (3286,(109,-269,16)),(3293,(-12,-235,-5)),(3298,(0,-232,0)),(3305,(0,-232,0)))
+    p=(x,y)
+    z=.87
+    def pin(ax,ay):return add(p,rot((ax*z,ay*z),r))
+    pitch=key(f,(3241,13),(3253,-32),(3262,2),(3278,2),(3285,-17),(3293,7),(3298,5))
+    grip=pin(22,-96*cos(radians(pitch)))
+    hit=pin(-45,-1)
+    target=pin(-105,-2)
+    if f<=3260:
+        k=S(f,3241,3254)
+        st=Stage(378-42*k,1.67+.04*k,977+201*k-221*S(f,3255,3261),393,-3-8*k,4,.52,close=1)
+    elif f<3277:
+        k=S(f,3258,3263)
+        st=Stage(236+9*k,2.69+.79*k,1182+105*(1-k),353,8-11*k,4,.59,close=1)
     else:
-        swing(a.head(),364,263,378,uat(u,3.03,4.1),27,.92,17)
-        v.center=w
-        v.blur+=.057*S(u,3.37,3.97)
-    leaves(v.t,22,277,1318)
-    v.fury=.56;v.blur*=.69
-def downstroke(u):
-    # The black glove breaks the fall with its own elbow.
-    t=uat(u,.12,1.89)
-    k=1-(1-t)**2.71
-    z=1.26+.56*k
-    st=Stage(743+31*k,z,841+47*k,314,-21+24*k,4,.63,close=1)
-    p=st.pt(768,-167)
-    b=key(u,(0,BACK),(.66,HOOK),(1.39,KNEEL),(2.33,BLOCK),(3.51,BEND))
-    q=key(u,(0,JUMP),(.67,SLAM),(1.46,STRETCH),(2.28,BEND),(3.51,WAIT))
-    d=st.guy(1,1064-62*k,b,y=-85+21*k,level=3,turn=1,broken=True,gear=('claw','none'),armover=False,wind=(-307,-114),shout=.71)
-    a=st.guy(0,479+27*k,q,y=-131+91*k,level=4,turn=1,gear=('fist','open'),arms=(1,1.12),armover=False,wind=(-294,-114),rage=.67)
-    g=shift(p,3+13*sin(4*u),-371*(1-k)-116+14*B(u,.86,2.02)-147*B(u,2.0,3.74))
-    ang0=29*(1-k)-18*B(u,1.78,3.64)
-    rz=z*1.21
-    wp=add(g,rot((4,-102*rz),ang0))
-    d.lock(1,wp,-1)
-    a.lock(1,L(shift(wp,-78*z,-3),a.wrist(),S(u,1.5,2.52)),1)
-    a.draw();d.draw()
-    desk(*p,z,1)
-    # Redraw just the front forearm over the near lip as the grasp comes down.
-    with cone(d.point(d.q[3][1]),wp,1.23*z,1.17*z):gauntlet(1)
-    hold_seal(*g,rz,ang0,1)
-    if u<1.22:dashlines(76,75,.84)
-    if u>1.24:
-        q0=shift(p,216,7)
-        chips(q0,u-1.32,.79,873,22)
-        buckle(q0,u-1.31,.81,66,753,.21)
-    if u>1.86:
-        swing(d.ribs(),227,139,237,uat(u,1.79,3.57),26,.69,-5)
-        jerk(u,2.32,d.ribs(),.93,43,.31)
-    leaves(v.t,21,-188,1087)
-    v.center=wp;v.blur+=.041*B(u,2.55,3.94)
+        k=S(f,3277,3297)
+        st=Stage(190-187*k,1.33-.28*k,688-37*k,352,-4+4*k,4,.54)
+    with st.flat():
+        dx=461-208*pull-16*wind
+        q=key(f,(3241,WAIT),(3249,UP),(3254,ARMED),(3263,BEND),(3270,HOOK),(3276,HOOK),
+              (3285,HOOK),(3293,HOOK),(3299,WAIT),(3306,HOOK))
+        d=Actor(1,dx,0,q,level=3,turn=1,broken=1,armover=False,gear=('none','claw'),
+            wind=(-292,-54+88*pull),headsize=1.17,anger=.96,smile=-1.64,
+            shout=.13+.75*B(f,3243,3265)+.57*B(f,3276,3306))
+        d.plant(0,(321-207*S(f,3278,3287),-27-51*B(f,3278,3287)),1)
+        d.plant(1,(591-181*S(f,3284,3296),-29-27*B(f,3284,3296)),1)
+        shoulder=d.point(d.q[2][0])
+        lift=ik(shoulder,grip,121,124,-1)
+        lower=key(f,(3262,(dx-37,-209)),(3275,(dx-54,-224)),
+                  (3286,(dx-49,-237)),(3294,(dx-115,-233)),(3305,(dx-117,-213)))
+        elbow=L(lift,lower,S(f,3255,3263))
+        d.lock(0,grip,1,elbow=elbow)
+        floor_shadow(dx,0,1,191,15,.86)
+        # The free arm swings back as he raises the seal. It never passes through the desk.
+        d.lock(1,(dx+key(f,(3241,102),(3253,187),(3264,157),(3278,85),(3292,197),(3305,110)),
+                  -248+38*a-69*wind),-1)
+        d.draw(hide=(0,))
+        if f>=3261:
+            lx=-88-172*pull-119*(1-S(f,3257,3264))
+            q=key(f,(3258,RUN),(3264,interpolate(STRETCH,HOOK,.27)),(3278,interpolate(STRETCH,HOOK,.27)),(3289,HOOK),(3296,WAIT),(3305,HUSH))
+            q=list(q)
+            q[2]=(shift(q[2][0],-39+35*back,31-27*back),*q[2][1:])
+            q=tuple(q)
+            left=Actor(0,lx,0,q,level=4,turn=1,gear=('none','fist'),wind=(-293,-45),
+                  arms=(.98,1),armover=False,headsize=1.17,rage=.58,anger=.8)
+            left.plant(0,(32-160*S(f,3283,3294),-28-32*B(f,3283,3294)),-1)
+            left.plant(1,(-299-100*S(f,3276,3284),-28-17*B(f,3276,3284)),-1)
+            left.lock(1,(lx-103+61*back,-224-33*wind),1)
+            approach=1-S(f,3257,3263)
+            offset=(-138*approach-123*back,-52*approach-179*back)
+            reach=add(target,offset)
+            shoulder=left.point(left.q[2][0])
+            ell=ik(shoulder,reach,121,124,1)
+            ell=L(ell,(lx+128-55*back,-228-61*back),S(f,3293,3297))
+            left.lock(0,reach,1,elbow=ell)
+            floor_shadow(lx,0,1,211,16,.8)
+            left.draw(hide=(0,))
+        with at(0,-158,.62,0,.659):desk(0,0,1,1)
+        floor_shadow(x,-163,1,72,6,.79*S(y,-277,-201))
+        # A wrist chain responds to acceleration. The anchor stays on the near iron plate.
+        chainlink((258,-121),grip,6.05,14+31*B(f,3262,3284),1,local_space=True)
+        limb([d.point(k) for k in d.q[2]],True,1.04,1,'none')
+        if f>=3261:
+            limb([left.point(k) for k in left.q[2]],False,1.19,2,'none')
+        with at(*p,z,r):block(pitch,7+3*wind,True,True)
+        if f>=3261:
+            if f<3296:
+                with at(*add(p,offset),z,r):catchhand()
+            else:
+                with at(*reach,1.08,-4-76*back):
+                    openhand(False,1,4,back)
+    pp=st.pt(*p)
+    v.center=pp
+    if f<3261:
+        if f<3253:
+            swing(st.pt(dx-5,-398),245*st.z,134,237,uat(f,3241,3254),14,.88,-9)
+        elif f>=3255:
+            dashlines(122,79,.7)
+        v.drag=(6*B(f,3241,3252),-9*B(f,3241,3252)+14*S(f,3254,3259))
+    elif f<3277:
+        if f<3263:dashlines(127,91,.74)
+        buckle(st.pt(*hit),(f-3263)/12.77,1.07,-53,815,.31,0)
+        glare(*st.pt(*pin(-46,-9)),uat(f,3266,3276),.88,-31)
+        v.drag=(-15*B(f,3256,3263),29*B(f,3256,3263))
+    else:
+        swing(st.pt(99,-233),265,4,-165,uat(f,3277,3296),26,.34,-4)
+        steam(st.pt(606-137*pull,0),(f-3277)/30,.67,96,41,9)
+        if f>=3286:
+            chips(st.pt(434,-7),(f-3286)/14,.51,12,14)
+        jerk(f/13,3293/13,pp,.72,7,.56)
+        v.drag=(-9.4*wind,0)
+    leaves(v.t,11,184,474)
+    v.fury+=.31+.29*wind+.4*catch
+
 def lastwrit(b):
-    if b<246.29:return_to_sender(b-244)
-    elif b<248.26:disbelief(b-246.29)
-    elif b<250.54:four(b-248.26)
-    elif b<254.51:no_return(b-250.54)
-    else:downstroke(b-254.51)
+    f=frame(v.t)
+    if f<3182:return_to_sender(b-244)
+    elif f<3207:disbelief(b-246.29)
+    elif f<3227:four((f-3207)*.099)
+    elif f<3241:
+        from investiture import blank
+        blank(f)
+    elif f<3306:torque(f)
+    else:
+        from silence import silence
+        silence(b)
 

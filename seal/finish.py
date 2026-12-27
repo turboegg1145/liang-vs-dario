@@ -1,7 +1,7 @@
 """Mix a locally supplied recording with the physical effects, then remux once."""
 from pathlib import Path
 import argparse,json,os,subprocess as sp
-from beats import FPS,LENGTH,AUDIO_IN
+from beats import FPS,LENGTH,AUDIO_IN,SCORE_FRAMES
 from build import ROOT,WORK,advise,okay
 
 def low_priority():
@@ -24,14 +24,14 @@ def render_mix(path,db=-5.95,fx_gain=.88):
     if not path.is_file():raise FileNotFoundError(path)
     WORK.mkdir(parents=True,exist_ok=True)
     meta=json.loads(sp.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','json',path]))
-    if float(meta['format']['duration'])+.05<AUDIO_IN+DURATION:
+    if float(meta['format']['duration'])+.05<AUDIO_IN+SCORE_FRAMES/FPS:
         raise ValueError('Source too short for the supplied edit')
     fx=perform()
     output=WORK/'temp-mix.m4a'
     # Decode once from source, trimming after sample-rate conversion. This
-    # avoids MP3 seek-table rounding. Pad the final six milliseconds only.
+    # avoids MP3 seek-table rounding. Leave the last 21 frames to the broken chain and the room tail.
     start=round(AUDIO_IN*48000)
-    graph=(f'[0:a:0]aresample=48000,atrim=start_sample={start}:end_sample={start+SAMPLES},'
+    graph=(f'[0:a:0]aresample=48000,atrim=start_sample={start}:end_sample={start+round(SCORE_FRAMES*48000/FPS)},'
            f'asetpts=PTS-STARTPTS,apad=whole_len={SAMPLES},volume={db}dB,afade=t=in:d=0.036[m];'
            f'[1:a]aresample=48000,highpass=f=31,volume={fx_gain:.5f}[f];'
            '[m][f]amix=inputs=2:duration=first:normalize=0,'

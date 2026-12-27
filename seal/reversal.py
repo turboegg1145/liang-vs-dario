@@ -126,9 +126,11 @@ def swingdown(b):
     for j in range(19):blade((g.uniform(-151,1345),840),(p[0]+g.uniform(-44,53),p[1]+71),g.uniform(3,16),H)
     z=1.43+2.41*t
     with at(653,738-175*t,1.7+t):paper(1)
-    with at(*p,z,-37+36*t):
-        with cone((99,-313),(0,-99),2.34,1.78):gauntlet(1)
-        hold_seal(0,0,1,0,1)
+    from signet import block
+    elevation=-46+51*S(t,.16,.89)
+    with at(p[0],p[1]-8*z,z,-40+40*S(t,.02,.93)):
+        with cone((149,-265),(0,-94*cos(radians(elevation))),2.34,1.78):gauntlet(1)
+        block(elevation,18-11*t,True,True)
     # One bare palm wedges in under the block.
     limb(((-841,-221),(-64,79),shift(p,-57*z-78,96-113*t)),0,2.93,1,'open',(1.03,1.36,1.38),1,-16*(1-t))
     dashlines(84,114,1.11,W)

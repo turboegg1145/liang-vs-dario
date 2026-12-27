@@ -168,10 +168,9 @@ def dropseal(b):
     k=uat(u,0,2.11)
     z=.38+1.52*k+6.2*k**6
     y=286+k*103
-    with at(x,y,z,25-56*k):
-        with at(0,0,.76,7):seal()
-        P("M-134 -101 L118 -113 134 114 -130 122Z",K,H,4)
-        with at(0,0,1.64):mark(0,0,1,0,0,W)
+    from signet import block
+    with at(x,y,1.58*z,23-37*k):
+        block(-14-75*S(k,.04,.77),-6+9*k)
     racing((x,y),155,W,1.1,1.11)
     v.fury=.37;v.blur=.076+.081*k
     v.center=(x,y)

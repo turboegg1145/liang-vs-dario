@@ -1,38 +1,10 @@
 """Payoff. The outside hand is the same drawing as at the microphones."""
 from arena import *
-from iconostasis import aureole
-from icon import microphone
-from throne import cloud
+from signet import block
+from beats import FIFTH,HALO
+from investiture import impression
+from congregation import congregation, YIELD, shroud
 
-def arrested(u):
-    # Stop at a sliver of daylight. Use the edge of the paper for parallax.
-    k=S(u,0,.57)
-    t=S(u,.69,1.87)
-    v.mode=3
-    x=597-177*t
-    y=123+263*k+64*t
-    z=2.55+.36*k
-    p=(x+3*sin(21*u),y+2.22*sin(17*u))
-    court(769,2.97,1079,409,0,4,.87)
-    bust(1,1001-13*t,252,2.13+.81*t,-19+18*k,1,3,look=-13,smirk=-1.29,anger=.93,shout=.59*(1-k),broken=1,arm=False,wind=(-355,26))
-    ry=531+64*t
-    desk(621,ry,1.78,1)
-    floor_shadow(x,ry-14,z,86,6.63,.27+.47*k)
-    a=-4+4*k+.43*sin(17*u)
-    with at(*p,z,a):
-        with cone((247,-257),(2,-99),2.24,1.69):gauntlet(1)
-        hold_seal(0,0,1,0,1)
-    for j in range(2):
-        rj=(x-94*z-9*j,257+43*j)
-        qink(rj,shift(rj,-7,36),shift(rj,7,97),2.82,K)
-    jerk(u,.47,shift(p,0,11),.47,93,.43)
-    v.drag=(.33,17*B(u,0,.45))
-    v.etch=1.21;v.focus=.18
-    # Empty blade of reflected light between base and paper.
-    if u>.48:
-        c=shift(p,0,37)
-        qink(shift(c,-226,-2),c,shift(c,302,0),2.41,W)
-        glare(*shift(c,157,3),uat(u,.42,1.41),.76,0)
 def familiar(u):
     t=S(u,.14,1.23)
     v.mode=3
@@ -44,7 +16,8 @@ def familiar(u):
             for i in range(7):
                 a=(60,39*i)
                 rag(a,(283,-204+i*27),(479,68*i-135),(913,-237+122*i+25*sin(u*5.8+i)),18+9*sin(i*3),103+i,u,i%3==1)
-    aureole(x,y,316+35*t)
+    E(x,y,316+35*t,316+35*t,BONE,K,5)
+    ring(x,y,324+35*t,324+35*t,W,3)
     bust(0,x,y,z,-4+6*t,0,4,look=-7+8*S(u,.32,1.06),anger=.21,lid=.31*(1-t),smirk=.32+.15*t,clothes=2,arm=True,beast=.59,shine=.39*(1-t))
     # The index approaches his lips at the same register as in the opening.
     with at(x+7,y+103+117*(1-t),3.06+.31*t,-17+17*t):
@@ -54,101 +27,118 @@ def familiar(u):
     if u>1.49:
         v.blur=.083*S(u,1.47,1.97)
         v.drag=(5,19*S(u,1.58,2.1))
-def press(u):
-    # Pre-contact hand position is in the signet's local coordinates.
-    # Both wrists and the tip move the same rigid distance during the press.
-    hit_at=264.25-261.56
-    dt=u-hit_at
-    reach=S(u,.03,1.67)
-    force=S(u,2.14,hit_at)
-    k=S(u,0,2.47)
-    st=Stage(771,3.51,1132,339,-7+7*k,4,.76,close=True)
+def strain(f):
+    # Back along the taut links, to the eye behind the cracked lens.
+    t=uat(f,3339,3352)
+    sky_shot(1,.71,-4,.13)
+    k=S(t,.01,.86)
+    x=813-121*k;y=302+64*k
+    z=2.35+1.84*k
+    bust(1,x,y,z,16-3*k,1,3,look=17,anger=.93,lid=.07,shout=.32+.46*k,
+        smirk=-1.94,broken=1,arm=False,wind=(-337,24),bite=.92)
+    chainlink((-67,702),(1450,529-52*k),22,21*(1-k),1,local_space=True)
+    for i in range(14):
+        p=shift((x,y),154+16*i,11+42*sin(5*i))
+        with at(*shift(p,k*(182+6*i),-125*k+338*k*k+95*sin(i*3)),1.88,47-39*k):
+            P("M-2 -14 Q12 4 3 10 Q-5 12 -6 1Z",G,K,1.77)
+            blade((-3,-4),(-1,5),2.21,W)
+    v.center=(x-134,y-15)
+    racing(v.center,95,K,1.16,.89)
+    v.etch=1.34
+    v.blur=.071*B(t,.45,1.23)
+    v.fury=.81
+    glare(x-112,y-42,t,.91,4)
+
+def press(f):
+    # The camera cuts away and back to the same grip. Force comes only after contact.
+    k=S(f,3324,3338)
+    reach=S(f,3324,3335)
+    force=S(f,3356,FIFTH)
+    dt=(f-FIFTH)/12.77
+    st=Stage(0,3.14,1095,347,-6+6*reach,4,.75,close=True)
     x=659-13*k
-    y=623+17*k
-    gap=(128+6*sin(13*u))*(1-force)
-    p=(x+4.4*sin(18*u)*(1-force),y-gap)
-    zoom=2.11+.39*k
-    desk(x,y+21,2.12,1)
-    floor_shadow(x,y+6,zoom,83,6,.56+.36*force)
-    with at(*p,zoom):
-        with cone((327,-158+59*force),(0,-102),2.37,1.67):gauntlet(1)
-        hold_seal(0,0,1,0,1)
-    # The sloped left crest of the stone lion is at (-21,-127).
-    touch=shift(p,-21*zoom,-123.3*zoom)
-    tip=shift(touch,-276*(1-reach),-217*(1-reach))
-    with at(*tip,-3.64,142+22*reach+8*force,3.64):
+    y=625+19*k
+    resist=B(f,3335,3358)
+    gap=(141+9*sin(f*.97)*resist)*(1-force)
+    p=(x+3.6*sin(f*1.2)*resist,y-gap)
+    z=2.08+.19*k
+    desk(x,y+19,2.07,1)
+    floor_shadow(x,y+6,z,88,6,.49+.44*force)
+    with at(*p,z):
+        chainlink((291,49+gap/z),(27,-98),6.75,18*(1-k),1,local_space=True)
+        with cone((329,-159-48*force),(14,-101),2.24,1.65):gauntlet(1)
+        block(5,7,True,True)
+    touch=shift(p,-21*z,-123.3*z)
+    tip=shift(touch,-274*(1-reach),-207*(1-reach))
+    with at(*tip,-2.85,142+22*reach+8*force,2.85):
         with at(-215,-134):hushhand()
-    if u<1.64:leaves(v.t,8,-77,614)
     v.center=touch
-    if u>1.39:
-        glare(*touch,uat(u,1.38,2.04),.48,-21)
+    if f<3336:leaves(v.t,6,-77,614)
+    if f>=3335:
+        glare(*touch,uat(f,3334,3340),.58,-21)
         for j in (-1,1):
             for i in range(3):
-                st0=shift(touch,j*(111+17*i),26*i-21)
-                qink(st0,shift(st0,j*(21+7*i),14),shift(st0,j*17,32),2.66,K)
-    if u>2.05:v.drag=(0,9*B(u,2.13,hit_at-.11))
-    if dt>=-.032:
-        t0=max(.0,dt+.029)
-        if t0<.11:
-            # A single compressed drawing, then the impression itself.
-            v.flatten=.66
-            jerk(t0,0,p,1.02,88,.27)
-        else:
-            v.mode=2;rect(-71,-41,1351,767,W)
-            with at(640,355,2.64+2.99*punch((t0-.11)*3),-7+24*t0):
-                mark(0,0,1,1,.46)
-            racing((643,361),211,K,.84,1.21)
-            v.center=(640,360)
-            v.blur=.13*B(t0,.11,.49)
-            v.etch=1.57
-        for j in [-1,1]:
-            bleed(shift(p,164*j,0),t0*2.4,2.46,-91+58*j,K,523+j)
-def afterimage(u):
-    k=punch(u*.71)
-    z=1.51+.61*(1-k)+.049*S(u,1.12,2.79)
-    x=644
-    y=352-8*k
-    v.mode=3;v.etch=1.12;v.fury=.15+.74*(1-k)
-    # Cut from printing block to the five seals of investiture.
-    for m in [-1,1]:
-        with at(640,351,m,0,1):
-            for i in range(6):
-                a=(111,51*i-36)
-                rag(a,(431,-49+27*i),(479,-199+69*i),(771,-264+116*i+47*sin(u*3.2+i)),19+i*2,171+i,u,i%2==1)
-    aureole(640,337,312+44*k,24)
-    with at(639,332,1,0,1):
-        for j in [-1,1]:
-            with at(0,0,j,0,1):
-                for i in range(5):
-                    with at(383+i*71,177*i-545+94*k,.88+.17*i,-14+8*i):
-                        cloud(19+i)
-    # Black lacquer and the curtain of jade strings settle after the impact.
-    bust(0,x,y,z,.87*(1-k),0,5,look=-1,anger=.72,lid=1-S(u,.16,.95),smirk=.13+.36*S(u,.93,1.83),clothes=2,crown=.692+.31*k+.041*B(u,.38,1.46),beast=.47,shine=.96*(1-k))
-    # The two microphones return as silent witnesses in the foreground.
-    for j,(mx,my,bx) in enumerate([(241+32*k,495,89),(1034-23*k,487,1174)]):
-        seg(mx,my,bx,792,ASH,21.4)
-        with at(mx,my,3.42,ang((bx,792),(mx,my))+90):
-            P("M-5 14 L-6 8 -9 4 Q-12 -14 -1 -14 Q11 -13 9 1 L6 11 4 16Z",K,SALT,1.65)
-        microphone(mx,my,bx,792,3.42)
-        with at(mx,my,3.42,ang((bx,792),(mx,my))+90):
-            qink((-7,-3),(-4,-15),(5,-10),1.47,W)
-            blade((-7,2),(5,2),1.17,G)
-            qink((-4,10),(0,9),(5,10),1.1,W)
-            seg(2.17,15,2.17,58,H,.74)
-        glare(mx-14,my-21,uat(u,1.2+.39*j,2.11+.39*j),.208,12)
-    if u<1.52:
-        for i in (-1,1):
-            bleed((641+153*i,349),u+.11,1.73,6+89*(i-1),W,551+i,29)
-    if u<1.03:
-        v.center=(640,354)
-        v.blur=.139*(1-k)
-        jerk(u,.04,(640,354),.79,78,.43)
-    glare(705,340,uat(u,.52,1.66),.6,-9)
-    # The last cel ends on a stare. No end titles and no closing smile.
-    v.dark=.19;v.focus=.07
+                a=shift(touch,j*(117+17*i),26*i-21)
+                qink(a,shift(a,j*(21+7*i),14),shift(a,j*17,32),2.66,K)
+    jerk(f/12.77,3335/12.77,touch,.53,63,.32)
+    if f>3354:
+        v.drag=(0,12*B(f,3355,3363))
+        dashlines(89,67,.69)
+    if dt>=0:
+        v.center=p
+        buckle(p,dt,1.03,80,463,.11,0)
+        v.flatten=.54 if f==FIFTH else .14
+        for m in [-1,1]:bleed(shift(p,162*m,0),.05+dt*2.4,1.9,90-84*m,K,523+m)
+
+def collapse(f):
+    # Broken chain recoils. His left knee drops before his knuckles reach the flagstones.
+    fall=S(f,3364,3372)
+    recoil=B(f,3372,3378)
+    settle=S(f,3372,3380)
+    dx=261+158*fall+31*recoil+24*settle
+    q=key(f,(3364,HOOK),(3368,BREAK),(3372,KNEEL),(3376,interpolate(KNEEL,YIELD,.74)),(3380,YIELD))
+    z=1.39+.24*fall
+    st=Stage(201+120*fall,z,666-27*fall,368,-5+7*fall,4,.65,close=True)
+    with st.flat():
+        floor_shadow(dx,0,1,208,18,.87)
+        if f>=3371:crater((489,2),154,.33,111)
+        d=Actor(1,dx,0,q,level=3,turn=1,armover=False,broken=1,anger=.32,blink=settle,smile=-3.24,
+                wind=None,shout=.7*(1-fall),gear=('open','open'),headsize=1.26,frontleg=0)
+        w=key(f,(3364,(43,-245)),(3367,(153,-268)),(3370,(196,-161)),(3375,(181,-54)),(3380,(178,-57)))
+        d.lock(0,w,1,elbow=L((156,-189),(221,-157),fall))
+        d.plant(0,(118+165*fall,-26-26*B(f,3364,3372)),1)
+        d.plant(1,(421+236*fall,-32),1,22)
+        shroud(dx,0,1)
+        d.draw()
+        # Left side of the frame contains the unmoved impression. A fissure splits the altar.
+        with at(0,-158,.62,0,.659):
+            desk(0,0,1,1)
+            seg(227,10,289,54,W,5)
+            blade((290,54),(234,167),7,H)
+        sealx=-14*B(f,3364,3371)
+        with at(sealx,-168,.87):block(8,6,True)
+        fly=S(f,3364,3370);drop=S(f,3368,3379)
+        end1=(54+73*fly,-220+154*drop)
+        end2=shift(end1,135*fly,-63*B(f,3364,3377)+37*drop)
+        chainlink((261,-119),end1,6.11,11+13*drop,1,local_space=True)
+        chainlink(end2,w,6.12,22*fly,1,local_space=True)
+    if f<3371:
+        buckle(st.pt(*end1),(f-3365)/12.77,.79,11,630,.31)
+        chips(st.pt(*end2),(f-3365)/13,.66,44,14)
+    p=st.pt(492,-8)
+    if f>=3372:
+        buckle(p,(f-3372)/12.77,1.04,-124,83,.42)
+        chips(p,(f-3372)/11,.85,441,32)
+        steam(p,(f-3372)/30,.78,-61,523,9)
+    v.drag=(5*B(f,3364,3372),11*B(f,3364,3372))
+    v.etch=1.21;v.fury+=.35
+
 def silence(b):
-    if b<259.59:arrested(b-258)
-    elif b<261.56:familiar(b-259.59)
-    elif b<264.7:press(b-261.56)
-    else:afterimage(b-264.7)
+    f=frame(v.t)
+    if f<3324:familiar((f-3306)*1.93/18)
+    elif 3339<=f<3352:strain(f)
+    elif f<=FIFTH+1:press(f)
+    elif f<3380:collapse(f)
+    elif f<3394:impression(f)
+    else:congregation(f)
 

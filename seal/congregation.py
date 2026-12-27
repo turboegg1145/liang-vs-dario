@@ -163,7 +163,7 @@ def dog(f):
     # His tail continues to wag; he is waiting for the pat from 01:45.
     x=1086;y=522;z=.586
     t=f-3393
-    lean=1.4-9*S(t,21,30)+2.1*B(t,30,36)
+    lean=1.4-9*S(t,21,30)+2.1*B(t,30,36)+3.5*S(t,55,66)
     blink=B(t,13,17)
     wag=11*sin(.316*t)
     dy=3*sin(.25*t)-5*S(t,21,31)
@@ -189,6 +189,14 @@ def fragments(f):
             with at(15,-5,1,25):
                 I("M-8 -5 Q14 -14 13 2 Q10 11 -8 5",5.75)
                 I("M-8 -6 Q18 -12 12 3",1.9,H)
+
+    # One loose link drops into the open space between the split ends.
+    if f>=3424:
+        k=uat(f,3424,3448)
+        dy=683*(1-k*k)+23*B(f,3448,3454)+6*B(f,3454,3459)
+        with at(654-8*k-3*S(f,3448,3458),608-dy,1,16+574*k+121*S(f,3448,3458)):
+            ring(0,0,13,6,K,5.8)
+            blade((-9,-6),(11,-7),2.17,H)
 
 def shroud(x,y,z):
     # A collapsed train trails along the ground; it can't hover like a flag after the fall.
@@ -237,7 +245,7 @@ def congregation(f):
     t=(f-3393)/30
     v.mode=2;v.dark=.11;v.etch=1.15;v.fury=.18
     k=S(f,3392,3411)
-    z=1.37-.37*k-.009*S(f,3412,3452)
+    z=1.37-.37*k-.009*S(f,3412,3473)
     x=458+183*k
     y=303+57*k
     with at(640-x*z,360-y*z,z):

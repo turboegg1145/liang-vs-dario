@@ -1,4 +1,4 @@
-"""Static intertitle. The only words in the picture."""
+"""Static intertitle. Dialogue remains fixed during rostrum motion."""
 from ink import *
 
 ZH='我让你封他的号，谁让你给他封圣了？'

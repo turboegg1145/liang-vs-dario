@@ -157,13 +157,18 @@ def near_desk(b,event,level=1,angle=-6,side=1,lunge=1):
     k=(1-t)*(340-67*u)*lunge
     a=angle*(1-t)+side*1.4*B(u,.04,.72)
     ss=2.05*z
-    r=(x+k*.18*side,y-k-2)
-    wrist=add(r,rot((0,-114*ss),a))
+    # Turn the engraved underside away from the lens before touching the paper.
+    from signet import block
+    bank=S(u,-.56,-.074)
+    elevation=mix(-38,7,bank)
+    yaw=side*(7+11*(1-bank))
+    sweep=B(u,-.65,-.054)
+    r=(x+k*.32*side-68*side*sweep,y-k-12*ss)
     with at(*r,ss,a):
-        with cone((54*side,-328),(2,-108),1.62,1.73):
+        g=(11,-94*cos(radians(elevation)))
+        with cone((side*(172+53*bank),-213-74*(1-bank)),g,1.84,1.49):
             gauntlet()
-        seal(level>=4)
-        grasp()
+        block(elevation,yaw,level>=4,True)
     if u>=0:
         if u<1.35:
             for j in [-1,1]:
@@ -175,7 +180,7 @@ def near_desk(b,event,level=1,angle=-6,side=1,lunge=1):
         if u<.17:
             v.flatten=.36
             flares(p,450,47,W,12,.43,0,32)
-    elif u>-.53:v.drag=(0,49*B(u,-.53,.02))
+    elif u>-.53:v.drag=(-4*side,12*B(u,-.53,.02))
     if u<-.05:score(x,360,693,85,65,1.25,K,167,23+int(15*u))
     leaves(v.t,16,147,500)
     return p

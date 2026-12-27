@@ -16,7 +16,7 @@ def proof(t):
     v.etch=1.11
     rect(-100,-100,1420,828,W)
     if f==1:
-        with at(198,-69,1.684):figure_at(.29)
+        with at(201,-72,1.532):figure_at(.29)
         return
     g=rnd(269)
     wedge="M831 -47 L1500 -49 1500 891 479 810Z"

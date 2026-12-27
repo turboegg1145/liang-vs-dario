@@ -102,10 +102,16 @@ def fourth(b):
         runs(u)
         a=Actor(0,-356-32*S(u,.36,1.6),5,between(u,.65,1.59,ROCK,BACK),1,1,-21,True,level=3,stage=1,turn=1,gear=('guard','open'),wind=(-237,103))
         d=victim(between(u,.3,2.34,FOLD,BACK),331+48*S(u,1.15,2.39),-35,1,-29,turn=2,wind=(-68,-292))
-        d.lock(1,L((65,-36),d.wrist(),S(u,.39,1.68)),1)
+        lift=S(u,.45,1.69)
+        # Both shoulders are registered to one wrist in the floor plan.
+        center=L((0,9),shift(d.wrist(),-58,5),lift)
+        d.lock(1,shift(center,54,5),1)
         a.lock(1,L((-45,-9),a.wrist(),S(u,.51,1.33)),1)
         a.draw();d.draw()
-        with at(*L((0,9),shift(d.wrist(),22,83),S(u,.47,1.66)),1.61,6):hold_seal(0,0,1,0,1)
+        from signet import block
+        with at(*center,1.19+.36*lift,6+19*lift):
+            with cone((156,-22),(19,0),1.26,.89):gauntlet(1)
+            block(90,-8+4*lift,True,True)
     v.center=p
     v.blur=.094*(1-S(u,.54,2.03))
     jerk(u,.1,p,1.76,96,.95)
