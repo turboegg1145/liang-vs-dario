@@ -1,6 +1,5 @@
 """The fall is a chain of throws joined by the two-handed lock."""
 from arena import *
-from stone import planview
 def air(b):
     u=b-114.5
     h=uat(u,0,3.14)
@@ -54,30 +53,99 @@ def take(b):
     glare(p[0]+24,p[1]+21,S(u,.05,.81),1.3,-11)
     v.drag=(-24*B(u,.53,1.65),9*B(u,.67,1.55))
     dashlines(-24,62,.73)
-def wheel(b):
-    t=b-119.33
-    u=uat(t,0,3.05)
-    z=.94-.3*B(u,0,.87)
-    p=(592+84*u,301+65*u)
-    planview((-122,-106),-12+17*u,.61+.19*u,(591,352),.22)
-    a0=99-299*u-68*u*u
-    g0=pol(*p,241*z,radians(a0+180))
-    h0=pol(*p,284*z,radians(a0))
-    a=Actor(0,*g0,between(t,0,2.82,BACK,STRETCH),z,1,a0+20,True,turn=2,stage=1,level=2,gear=('claw','fist'),wind=(-318,12))
-    d=Actor(1,*h0,between(t,0,2.34,HOOK,ROCK),z,-1,a0+11,True,turn=1,level=2,wind=(-141,-252),shout=.75,gear=('open','fist'))
-    ww=S(u,.67,1)
-    a.lock(1,L(p,a.wrist(),ww),1)
-    d.lock(1,L(p,d.wrist(),ww),1)
-    chainlink(a.wrist(),d.wrist(),11,121*ww,1)
-    swing(p,297*z,125,-453,uat(u,-.2,1.17),42,.86,7)
-    d.draw();a.draw()
-    leaves(v.t,37,-143,152)
-    v.fury=.49;v.center=p
-    if t>1.79:
-        jerk(t,1.91,p,1.01,73)
-        v.blur+=.174*S(u,.77,.99)
-        v.drag=(0,18*S(u,.74,1))
-    wipe(uat(u,.81,1.21),88,W)
+def bracket(u):
+    """Broken eaves fixed to the left tower, in the same plane as the sole."""
+    with at(-555,0):
+        P("M-44 -744 L54 -737 78 750 -63 734Z",D,K,5)
+        F("M-38 -655 L-27 -184 -47 707 -12 578 -8 -624Z M24 -645 L48 -605 44 168 32 73Z",M)
+        for y in (-255,-190,185,237):
+            P(f'M-64 {y} L68 {y} 71 {y+26} -61 {y+22}Z',K,G,2)
+            for a in [-36,3,39]:E(a,y+13,5,5,G)
+        P("M28 285 L198 48 257 42 50 336Z",D,K,4)
+        blade((55,255),(201,56),7,H)
+        P("M-204 2 L367 0 426 9 398 20 416 24 371 42 395 48 329 63 -217 72Z",COAL,K,5.7)
+        F("M-166 1 L342 -2 317 9 198 13 227 8 -184 19Z M363 14 L397 12 300 37Z",G)
+        for j in range(9):
+            blade((-45,19+j*5),(329-41*(j%3),12+j*6),1.8,G if j%2 else K)
+        for x in [35,67,290]:
+            rect(x,0,x+20,66,K,H,1.45)
+            E(x+9,37,5,7,M)
+        if u>.36:
+            with at(272,0,1,19):
+                rent((0,0),103*punch((u-.35)/.71),205,9,74,71,.64)
+        if u>1.06:
+            for j in range(8):
+                with at(307+j*7+103*(u-1.06),43+20*j*(u-1.06)**2,1,74*(u-1)*(-1)**j):
+                    blade((-24,7),(43,-21),7,K)
+
+def springboard(b):
+    """Brace on a broken strut. Pull against it, then send the heel over the guard."""
+    u=b-119.33
+    k=S(u,1.34,2.07)
+    fly=uat(u,1.91,3.02)
+    # The camera follows the losing shoulder only after the heel has landed.
+    scale=.963+.068*B(u,.83,2.56)
+    focus=-41+134*k+81*fly
+    height=548+25*B(u,.71,2.27)-155*fly*fly
+    skyfield(.031*u,.29,0)
+    v.sun=(772-72*k,192,147)
+    for j,(x,y) in enumerate([(-701,652),(-446,636),(477,670),(698,601)]):
+        with at(640+x-.36*focus,y+.35*height,.55+(j%2)*.16):pagoda(j)
+    with at(640-focus*scale,height,scale):
+        bracket(u)
+        # Different paths and independent centres of mass, held by the wrapped wrist.
+        x,y=key(u,(0,(-248,-268)),(.39,(-227,-214)),(.86,(-234,-143)),
+                    (1.29,(-162,-236)),(1.91,(-69,-286)),(2.96,(16,-274)))
+        a=Actor(0,x,y,key(u,(0,JUMP),(.49,SIT),(.87,KNEEL),(1.38,JUMP),(1.91,KICK),
+                (2.39,BACK),(2.99,AXE)),1,1,1-8*k,True,turn=2,stage=1,level=2,
+                gear=('claw','guard'),wind=(-248,-33),legs=((1.03,1.12,1.16),1),frontleg=0)
+        x1,y1=key(u,(0,(245,-233)),(.75,(212,-173)),(1.42,(171,-124)),(1.91,(187,-101)))
+        x1+=168*fly
+        y1+=403*fly+124*fly*fly
+        d=Actor(1,x1,y1,key(u,(0,STRETCH),(.94,HOOK),(1.62,BLOCK),(1.9,FOLD),
+                (2.25,ROCK),(2.85,FLUNG)),.95,-1,-12+46*fly,True,turn=2,level=2,
+                wind=(-294 if fly<.1 else -133,-26-326*fly),gear=('claw','fist'),broken=True,shout=k)
+        toe=(-277,-25)
+        if u<1.53:
+            anchor=S(u,-.18,.36)*(1-S(u,1.12,1.53))
+            a.plant(1,L(a.foot(1),toe,anchor),-1,0)
+        lock=1-S(u,1.58,2.17)
+        q=key(u,(0,(-17,-354)),(.52,(-64,-244)),(.92,(-83,-219)),(1.57,(-61,-279)),(2.17,(33,-337)))
+        if lock:
+            a.lock(1,L(a.wrist(),shift(q,-31,3),lock),1)
+            d.lock(1,L(d.wrist(),shift(q,27,-9),lock),-1)
+        if .47<u<1.54:
+            a.lock(0,L(a.wrist(0),shift(q,-18,23),B(u,.47,1.54)),1)
+        hit=shift(d.ribs(),-19,-8)
+        aim=shift(hit,-35,-32)
+        ankle=key(u,(0,(-131,-82)),(.68,(-136,-44)),(1.31,(-108,-107)),
+                  (1.67,(21,-153)),(1.91,aim))
+        # Fold the knee towards his target. Keep it out of the rear shin's silhouette.
+        ca=L(ankle,aim,S(u,1.67,1.91))
+        k0=key(u,(0,(-127,-183)),(.68,(-95,-154)),(1.31,(-26,-221)),
+                 (1.71,(55,-256)),(1.91,L((x,y),ca,.51)))
+        a.q=setleg(a.q,0,a.inv(L(ca,a.foot(0),S(u,1.98,2.46))),-24+38*k,
+                   knee=L(a.inv(k0),a.q[4][0],S(u,1.97,2.49)))
+        if u<2.41:
+            loose=S(u,1.93,2.4)
+            tail=L(a.wrist(),shift(d.wrist(),-168,-325),loose)
+            chainlink(tail,d.wrist(),10,18+49*(1-k)+53*loose,1,None,True)
+        d.draw();a.draw()
+        if .26<u<1.21:arcshock((-269,0),sat((u-.36)/.84),169,6,.14,W,.8)
+        if 1.14<u<2.22:swing(a.ribs(),266,-21,88,uat(u,1.1,2.26),31,.98,-4)
+    def world(pt):return (640+(pt[0]-focus)*scale,height+pt[1]*scale)
+    support=world((-263,0));point=world(hit)
+    if u>.35:shower(support,(u-.35)*.34,.66,24,1.05,9,-45,73,840,1)
+    if u>1.08:shower(support,(u-1.08)*.42,.86,42,1.36,31,-34,71,928,1)
+    jerk(u,.36,support,.65,81,.39)
+    buckle(point,u-1.91,1.52,65,514,1.1)
+    if 1.882<u<1.996:flarepaint(point,62,722)
+    if u>1.84:
+        dashlines(71,73,1.16,W)
+        v.center=point
+        v.drag=(3*fly,14*fly)
+    leaves(v.t,21,144,770)
+
 def first_drop(b):
     u=b-122.31
     p=(656,573)
@@ -89,7 +157,8 @@ def first_drop(b):
         if u>.14:
             crater((-23,-7),388*punch((u-.11)/1.26),.38,64)
             rent((-79,1),660,594)
-    d=Actor(1,*st.pt(5,-79-740*(1-sat((u+.1)/.42)**2)-138*B(u,.33,1.26)),key(u,(0,FLUNG),(.48,FOLD),(.91,ROCK),(1.6,DOWN),(2.5,KNEEL)),st.z,-1,39*(1-S(u,.15,1.32)),True,turn=1,level=2,wind=(-384,-158),blink=1-S(u,.49,1.53),gear=('claw','open'))
+    p=st.pt(5,0)
+    d=Actor(1,*st.pt(5-117*(1-sat(u/.26)),-79-515*(1-sat((u+.015)/.28)**1.25)-119*B(u,.33,1.26)),key(u,(0,FLUNG),(.48,FOLD),(.91,ROCK),(1.6,DOWN),(2.5,KNEEL)),st.z,-1,39*(1-S(u,.15,1.32)),True,turn=1,level=2,wind=(-384,-158),blink=1-S(u,.49,1.53),gear=('claw','open'))
     d.draw()
     chips(p,u-.21,1.43,765,64)
     ripples(p,u-.23,1.27)
@@ -143,7 +212,7 @@ def plummet(b):
 def falling(b):
     if b<117.62:air(b)
     elif b<119.33:take(b)
-    elif b<122.31:wheel(b)
+    elif b<122.31:springboard(b)
     elif b<124.72:first_drop(b)
     elif b<126.57:incoming(b)
     else:plummet(b)

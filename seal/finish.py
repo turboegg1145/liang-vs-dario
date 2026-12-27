@@ -12,12 +12,12 @@ def low_priority():
 DURATION=LENGTH/FPS
 SAMPLES=round(DURATION*48000)
 AUDIO=WORK/'mix.m4a'
-TITLE='梁武锋 vs 神皇达里奥 · 封号'
+TITLE='梁武锋 vs 神皇达里奥 · 封号 · 七棺篇'
 FFMPEG=['ffmpeg','-v','error','-nostdin','-xerror','-y','-threads','1','-filter_complex_threads','1','-filter_threads','1']
 
 def release(width=1920):
     suffix='' if width==1920 else '-'+str(width*9//16)+'p'
-    return ROOT/('梁武锋vs神皇达里奥-封号'+suffix+'.mp4')
+    return ROOT/('梁武锋vs神皇达里奥-封号-七棺篇V2'+suffix+'.mp4')
 
 def render_mix(path,db=-5.95,fx_gain=.88):
     from foley import RATE,perform

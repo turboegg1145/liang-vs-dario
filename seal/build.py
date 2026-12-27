@@ -4,7 +4,7 @@ from beats import *
 import argparse,os,subprocess as sp,sys,time,json
 
 ROOT=Path(__file__).resolve().parents[1]
-WORK=ROOT/'.work'/'seal'
+WORK=ROOT/'.work'/'seven'
 LIST=[0]+[tick(k) for k in [16.5,34.5,50.5,69.5,83.5,98.5,114.5,129,139,145.5,168,184,200,211.5,228,244,258]]+[LENGTH]
 AMOUNT=len(LIST)-1
 def advise(f):
