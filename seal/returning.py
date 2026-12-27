@@ -1,86 +1,78 @@
 """Hard landing, the discarded seal, and the one task carried out perfectly."""
 from arena import *
-from retrieve import dogside,run_dog,headon,dogbody,canine_leg
-from bench import victim
-from deluge import tide,shoulder_throw
+import clawd
+from stone import planview
+from uika import pool
+from deluge import shoulder_throw
 
-def rescue(b):
-    u=b-236.62
-    if u<2.19:
-        j=1.08
-        down=S(u,.04,.93)
-        back=S(u,1.14,2.25)
-        z=2.07+.11*down
-        st=Stage(565+53*back,z,591,350,3-5*back,4,.47,close=1)
-        x,y=st.pt(522)
-        with st.flat():
-            rent((458,0),143,21,8,aspect=.24)
-            floor_shadow(520,4,1,85,11,.92-.62*back)
-        steam((x,y),.49+.42*u,.65,-51,39,6)
-        # The jaw closes over the upper lug, then lifts it.
-        grab=S(u,.78,1.09)
-        # The dog first steps over the cracked tile. Both front paws stay
-        # planted as it raises its head, with the neck following the shoulder.
-        with at(x,y,z):
-            xx=188+388*(1-down)-7*back
-            h=(xx,-129-27*back)
-            floor_shadow(xx+36,0,1,126,13,.82)
-            canine_leg(h,(xx-73+37*back,-13-27*B(u,.22,.98)),False,False)
-            with at(*h,.97,-9+9*back):dogbody()
-            canine_leg(shift(h,35,4),(xx+44,-12),False,True)
-            with cone(shift(h,27,0),(121+370*(1-down)-50*back,-106-96*(1-down)-94*back),2.8,2.6):
-                P("M-15 -21 L18 -27 31 -24 35 -29 65 -26 62 -30 88 -24 109 -16 105 23 80 26 83 30 60 23 48 29 51 24 26 26 30 23 6 22Z",G,K,1.23)
-                F("M-6 -20 L61 -19 46 -16 85 -17 94 -5 48 4Z",H)
-                nib(8,16,-9,11,1.04,5,2.1,ASH)
-        if grab<.93:
-            with at(x,y,z):seal(1)
-        with at(x+817*(1-down)-104*back,y-207*(1-down)-205*back,z,6*(1-down)-7*back):
-            dogside(u,grab,B(u,.92,1.27),-4+16*B(u,.06,.94)-11*back,.55+.45*back)
-        if u>1.08:shower((x,y-8),.42*(u-1.08),.41,19,.51,119,-86,116,719,0)
-        leaves(v.t,11,-41,4341)
-        v.focus=.14
-        v.center=(594,369)
-        v.drag=(-11*B(u,.24,.86),6*B(u,.34,.81))
-    elif u<4.52:
-        k=u-2.19
-        phase=.32+k*1.29
-        x=544-369*phase
-        st=Stage(x-138+k*118,1.42+.43*S(k,0,2.93),592,321,-9+4*k,4,.47)
-        with st.flat():
-            for j in range(-3,4):
-                xx=385*j
-                rent((xx,1),94+17*(j%3),57+j,8,aspect=.34)
-            floor_shadow(x+76,1,1,196,19,.8)
-            run_dog(x,0,1,phase)
-        # Puffs remain fixed to their take-off points on the floor.
-        for j in range(8):
-            p0=.44+.5*j
-            if p0>phase or p0<phase-1.36:continue
-            p=st.pt(544-369*p0+76,-8)
-            steam(p,(phase-p0)*.31,.41,84,j+45,5)
-            shower(p,(phase-p0)*.36,.57,9,.73,52+j,-26,71,865)
-        leaves(v.t,12,257,13)
-        dashlines(-7,33,.63,W)
-        v.center=(493,316);v.blur=.043*B(k,.16,2.45)
-    else:
-        k=u-4.52
-        x=649-34*sin(k*2)
-        y=321+32*sin(9*k)*(1-S(k,0,.98))-44*S(k,1.23,2.37)
-        z=1.25+1.21*punch(k*.69)
-        st=Stage(-749-80*k,z,873,277,-5,4,.48,close=1)
-        leaves(v.t,19,104,41)
-        with at(x,y,z,0):
-            tilt=6*sin(k*5)*(1-S(k,.27,1.2))-8*S(k,.82,1.47)+16*S(k,1.68,2.64)
-            headon(k,tilt,B(k,.62,.92))
-        v.center=(636,y);v.blur=.025*(1-S(k,.12,.72))
-        v.etch=.92
-        # A little reflection in each eye, directed at the offscreen hand.
-        for m in [-1,1]:
-            p=add((x,y),rot((m*35*z,-3*z),tilt))
-            glare(*p,uat(k,1.38+.18*m,2.27+.18*m),.33,-32)
+def reflection(f):
+    # The pressure of the right paw in the puddle causes the outward ring.
+    planview((-103,74),-3,1.19,(640,326),.24)
+    pool(f)
+    floor_shadow(363,610,1,155,21,.8)
+    with at(365,612,1.68,-6):seal(1)
+    for m in (-1,1):
+        x=639+536*m
+        y=38-56*(1-S(f,6,12)) if m==-1 else 113
+        floor_shadow(x+25*m,y+154,1,98,28,.86)
+        clawd.mitten(x,y,1.86,False,7*m)
+    v.etch=1.07
+    v.center=(684,311)
+    v.focus=.21
+
+def collect(f):
+    lower=S(f,-.5,7)
+    back=S(f,25,34)
+    # The two close shots on either side of the insert share the same plate.
+    z=mix(2.1,1.26,back)
+    Stage(540,z,591+52*back,350+3*back,3-12*back,4,.47+.13*back,close=True)
+    a=mix(602.2,628.4,back)
+    b=mix(591,500.33,back)
+    size=mix(2.1,1.12*1.22/1.83,back)
+    clawd.stain(a,b,size)
+    floor_shadow(a,b+5,size,85,11,.95*(1-back))
+    steam((a,b),.25+.033*f,.53,-51,39,6)
+    if back>0:
+        rubble(106,599,.67*back,140,17,91,2,.13)
+        rubble(1064,702,.9*back,287,14,84,2,.21)
+    leaves(v.t,11,-41,4341)
+    crouch=1-lower
+    jump=B(f,25,34)
+    scale=size/1.12
+    x=a-5*scale+1202*crouch
+    y=b-156*scale-50*back-254*crouch-51*jump
+    floor=mix(598,500.33,back)
+    with at(x,y,scale):
+        clawd.feather_tail(11-6*jump,1)
+        for m in (-1,1):
+            onset=S(f,-3+m,4+m)
+            px=m*166
+            py=(floor-y)/scale-76*(1-onset)
+            floor_shadow(px,py,1,63,10,onset*.87)
+            clawd.mitten(px,py-91,1.05,False,-6*m)
+    closed=f>=25
+    tilt=-13*crouch+3*jump
+    with at(x,y,scale,tilt):
+        clawd.velvet(B(f,23,29))
+        for m in (-1,1):
+            clawd.velvet_ear(m,-13*B(f,-1,9)+11*jump-tilt*m*.68)
+    if not closed:
+        with at(a,b,z):seal(1)
+    with at(x,y,scale,tilt):
+        clawd.muzzle(tilt,True if closed else None,-3*(1-back)-6*jump)
+    if f>=25:
+        shower((a,b-6),(f-25)/30,.44,14,.45,119,-86,116,719,0)
+    v.focus=.14
+    v.center=(596,372)
+    v.drag=(-9*B(f,-1,6),4*B(f,-1,6))
+    v.blur=.026*jump
+
 def returning(b):
-    if b>=236.62:rescue(b)
-    else:precipice(b)
+    f=frame(v.t)-tick(236.62)
+    if f<0:precipice(b)
+    elif 7<=f<24:reflection(f)
+    elif f<34:collect(f)
+    else:clawd.returning(f-34)
 
 
 def undertow(u):
@@ -106,7 +98,11 @@ def recoil(u):
     j=S(u,1.798,2.26)
     with st.flat():
         a=Actor(0,-266,0,left,1.04,level=4,turn=1,wind=(-338,29),arms=(1.07,1.23),gear=('guard','fist'),armover=False,rage=.8,bite=.7)
-        d=Actor(1,226+132*j,-141*j,right,1.01,r=15*j,level=3,turn=1,broken=True,wind=(-329,21),gear=('guard','fist'),armover=False,shout=.48+.43*j)
+        def loaded(i,p):
+            if i==0:
+                with at(*p,.95,17-36*j):hold_seal(0,92,1,0,1)
+        d=Actor(1,226+132*j,-141*j,right,1.01,r=15*j,level=3,turn=1,broken=True,
+                wind=(-329,21),gear=('none','fist'),armover=False,shout=.48+.43*j,attach=loaded)
         # Hits are positioned by the opponent's moving head, not a fixed mark in space.
         ht=shift(d.head(),-39,37)
         mid=shift(a.head(),51,-16-86*B(u,1.21,1.81))
@@ -182,9 +178,9 @@ def tumble(u):
         x=198+299*t+25*punch(dt/.44)
         y=-279*(1-t*t)-34*B(dt,0,.32)-8*B(dt,.32,.47)
         r=194+166*t+7*sin(16*dt)*sat(1-dt/.44)
+        if dt>0:clawd.stain(522,0,1,punch(dt/.26))
         floor_shadow(x,3,1,85,11,.95*t)
         with at(x,y,1,r):seal(1)
-        if dt>0:rent((458,0),143*punch(dt/.26),21,8,aspect=.24)
     p=st.pt(460,0)
     if u>.51:
         jerk(u,.55,p,.49,81,.4)

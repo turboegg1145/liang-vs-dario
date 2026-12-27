@@ -301,7 +301,7 @@ def muzzle(tilt=0,parcel=True,pendulum=0):
     if parcel:
         with at(0,55,1,-.8*tilt+3+pendulum):
             with at(5,101,1.12):seal(True)
-    else:
+    elif parcel is False:
         P("M-25 48 L31 50 28 84 Q24 108 0 108 Q-28 109 -25 77Z",ASH,K,3.3)
         qink((1,60),(-1,76),(3,88),2)
     F("M-72 22 Q-66 -3 -43 2 L-31 -15 10 -20 41 -8 54 3 78 20 62 44 57 55 42 63 13 60 0 54 -13 62 -43 64 -61 51Z",BONE)
@@ -322,6 +322,13 @@ def muzzle(tilt=0,parcel=True,pendulum=0):
 
 
 
+def suspension(x,y,z,tilt,wheel):
+    # A single attachment for the teeth and the hand that takes over the load.
+    a=-.8*tilt+3+wheel
+    px,py=add((0,55),rot((5,101),a))
+    return add((x,y),rot((px*z,py*z),tilt)),1.12*z,tilt+a
+
+
 def expect(f):
     """Last bound, weight transfer, then a single head cock. Frames at 30 fps."""
     # Movement towards the lens is linear in world depth during the bound.
@@ -334,14 +341,18 @@ def expect(f):
     bounce=-10*B(f,19,27)+4*B(f,27,32)
     breathe=S(f,29,36)*2.5*sin(.32*f)
     raise_head=12*S(f,33,43)
+    flinch=B(f,69,80)
+    raise_head+=14*B(f,59,71)-9*flinch+8*S(f,76,83)
     offset=compression+bounce+breathe-raise_head-85*lift
     y=near+(-243+offset)*z
     lean=4*B(f,0,12)-3*B(f,13,22)+2.3*B(f,24,36)-8*S(f,35,43)+1.35*B(f,43,49)
-    blink=max(B(f,12,16),B(f,31,35))
+    lean+=3.5*B(f,60,73)+9*S(f,70,81)-2*B(f,82,90)
+    blink=max(B(f,12,16),B(f,31,35),B(f,71,76))
     # Momentum carries the seal past its lowest point when the muzzle stops.
     wheel=7*B(f,1,10)-9*B(f,10,17)+6*B(f,17,25)-2.8*B(f,25,31)
     wheel+=4.4*B(f,36,42)-4*B(f,42,49)+1.4*B(f,49,57)
     flap=-37*B(f,4,15)+10*B(f,15,21)-7*B(f,21,27)+3*B(f,27,33)
+    flap+=-6*B(f,69,76)+5*B(f,76,83)
     wag=sin(f*.503-.3)+.12*sin(f*1.006+.43)
     tail=6+7*B(f,0,19)+wag*(10-3*S(f,30,46))
     reach=.91+.089*cos(.503*f)-.12*lift
@@ -363,16 +374,31 @@ def expect(f):
             velvet(blink)
             for m in (-1,1):
                 velvet_ear(m,flap-lean*m*.77+1.45*sin(.47*f+m))
-            muzzle(lean,True,wheel)
+            muzzle(lean,f<74,wheel)
     if 13<=f<=23:
         for m in (-1,1):
             p=(x+183*m*z,near-4)
             shower(p,(f-13)/30,.43,10,.65,375+m,-90+66*m,37,1580)
             steam(p,(f-13)/30,.44,66*m,183+m,4,84)
+    return suspension(x,y,z,lean,wheel)
 
+
+def stain(x,y,z,amount=1):
+    with at(x,y,z):
+        rent((-64,0),143*amount,21,8,aspect=.24)
+        if amount>0:
+            with at(3,0,amount,0,amount):
+                F("M-186 -17 L-121 -26 -52 -25 -72 -31 23 -29 72 -23 131 -28 105 -18 172 -12 113 -8 196 1 118 5 87 18 112 21 -78 25 -42 19 -161 17 -149 7 -199 3 -108 -5 Z",K)
+                blade((-95,-8),(113,-15),2.46,ASH)
+                blade((69,8),(143,1),1.78,H)
+                blade((-101,13),(-41,16),1.8,G)
+                E(-182,-7,15,2.26,K)
+                E(146,11,7.1,2.31,K)
 
 def returning(f):
-    Stage(-636,1.26,643,353,-9,4,.60,close=True)
+    Stage(540,1.26,643,353,-9+9*S(f,75,89),4,.60,close=True)
+    stain(628.4,500.33,1.12*1.22/1.83)
+    leaves(v.t,11,-41,4341)
     v.sun=(816,111,120)
     v.etch=.96
     v.fury=.11+.1*B(f,2,16)
@@ -380,7 +406,8 @@ def returning(f):
     v.focus=.36
     v.dark=.072
     rubble(106,599,.67,140,17,91,2,.13)
-    expect(f)
+    socket=expect(f)
     rubble(1064,702,.9,287,14,84,2,.21)
+    return socket
 
 

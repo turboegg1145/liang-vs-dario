@@ -1,40 +1,41 @@
 """The last appeal. Once the stamp is returned, the same hand tries to keep it off the page."""
 from arena import *
-from retrieve import dogside,headon,canine_leg,dogbody
-from bench import victim
+import clawd
 from iconostasis import aureole
 
 def return_to_sender(u):
-    z=1.96+.23*S(u,.22,2.37)
-    p=(719-53*u,457+45*B(u,.0,1.34))
-    t=S(u,.93,2.43)
-    a=S(u,.12,1.18)
-    st=Stage(-1418+29*u,z,681,322,-3,4,.5,close=True)
-    leaves(v.t,12,122,728)
-    # Shoulder, brisket, forelegs. The weight stays on the nearer paw.
-    with at(p[0]+104*t,681,z):
-        py=(p[1]-681)/z
-        h=(168,py-74-14*t)
-        floor_shadow(248,2,1,163,16,.92)
-        canine_leg(h,(141-104*t/z,-15),False,False)
-        with at(*h,1.08,6):dogbody()
-        canine_leg(shift(h,39,11),(229-104*t/z,-15),False,True)
-    # The seal is in the dog's mouth up to the instant the fingers close.
-    with at(*shift(p,104*t,7*t),z,-3+11*t):
-        dogside(u,.0 if u>=1.04 else 1,B(u,1.16,1.61),-11+9*sin(3*u))
-    # Plate beyond the dog, continued out of frame by the torn sleeve.
-    r=-4-33*t
-    sp=shift(p,-252*t,-211*t*t)
-    hand=add(sp,rot((0,-102*z),r))
-    wp=shift(hand,-446*(1-a)-117*(1-S(u,.74,.91)),109*(1-a))
-    limb(((-132,23),(71,525-98*a),wp),1,3.82,1,'open' if u<.86 else 'none',(1.35,1.12,.91),1,-11)
-    if u>=1.04:hold_seal(*sp,z,r,1)
-    elif u>=.86:
-        with at(*sp,z,r):grasp()
-    v.center=hand
-    if u>1.05:swing((161,581),485,4,-83,uat(u,1.09,2.51),16,.68)
-    jerk(u,.998,hand,.32,16,.53)
-    if u>1.84:wipe(uat(u,1.87,2.61),22,K,422)
+    f=frame(v.t)-tick(236.62)-34
+    pos,z,r=clawd.returning(f)
+    # The dog raises its head for a pat. The same glove goes down to take the seal.
+    land=S(f,59,66)
+    change=S(f,66,73)
+    take=S(f,74,89)
+    recoil=B(f,74,89)
+    pos=shift(L(pos,(297,639),take),-21*recoil,-103*recoil)
+    z=mix(z,2.26,take)
+    r=mix(r,-8,take)-13*recoil
+    palm=add(pos,rot((0,-95*z),r))
+    grip=add(pos,rot((-31*z,-94*z),r))
+    wrist=L((-296,5),(332,73),land)
+    start=L(wrist,shift(grip,-153,0),change)
+    end=L(start,grip,S(f,69,73))
+    elbow=(-204+235*land-149*take,146-121*land+407*change-101*recoil)
+    upper=shift(elbow,-394,-224+159*change)
+    def close(dark):
+        openhand(dark,0,2,S(f,67,72))
+    limb((upper,elbow,end),1,2.37+.41*take,1,close if f<73 else 'none',
+         (1.36,1.19,.93-.18*S(f,69,73)),1,11+23*B(f,65,72)-8*change)
+    if f>=74:hold_seal(*pos,z,r,1)
+    elif f>=73:
+        with at(*pos,z,r):grasp()
+    if f>74:
+        p=uat(f,74,87)
+        swing((201,608),372,5,-72,p,11,.24)
+    v.center=palm
+    v.drag=(-7*recoil,-3*recoil)
+    v.etch+=.13*take
+
+
 def disbelief(u):
     # "A job well done." Reverse eyeline onto the recipient through his cracked lens.
     sky_shot(1,.63,8,.18)
