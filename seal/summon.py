@@ -1,6 +1,7 @@
 """Ridge sequence. The archive guardian vs the pin on the lapel."""
 from arena import *
-from herald import wyrm,cetacean
+from herald import cetacean
+import clawd
 def roof(x,z,y=591,bank=0,damage=2,night=.12,broken=(),drop=0,h=340,air=1050):
     return Stage(x,z,y,h,bank,damage,night,True,air,broken,drop)
 def hook(b):
@@ -30,87 +31,116 @@ def hook(b):
         v.tilt-=15*S(u,3.1,3.98)
     leaves(v.t,29,-213)
 def cast(b):
+    # Release the actual signet. Its loose ring and split ribbon persist to the block.
     u=b-54.5
-    f=S(u,.16,1.23)
-    sky_shot(1,u,-8+23*f,.47)
-    x,y=735+177*f,245+46*f
-    rings(x,y,236,u,8,44,W)
-    bust(1,x,y,1.97,14-19*f,1,2,anger=1,shout=.5*f,look=8.7,wind=(-251,-94),bite=B(u,.11,1.46),arm=False)
-    p=(277+104*f,497-243*f)
-    with at(*p,1,-29+38*f):
-        limb(((469,344),(78,289),(0,0)),1,4.7,0,'fist',(1.11,1.34,1.24),1,-66)
-    chainlink((-1325,-138+734*(1-f)),shift(p,6,-143),36,353*(1-f),1,21)
-    chainlink(shift(p,26,-114),(1446,787),22,195+217*(1-f),1,24)
-    v.drag=(11*B(u,.3,1.22),-4)
-    jerk(u,1.01,p,.86,155)
-    swing((863,426),453,93,219,uat(u,.05,1.43),31,.57,-3)
-    glare(x-47,y+2,S(u,.83,1.51),.98,13)
-    leaves(v.t,31,-252)
-def awaken(b):
-    u=b-56.12; z=S(u,.3,1.27);r=1.9+1.31*S(u,1.05,2.2)
-    p=(725+91*z+206*(r-1.9),398-17*z)
-    abstract(p,217,True,1.1,107)
-    rings(*p,320,u,6,396,W)
-    with at(*p,4.58,11-39*z):
-        with at(0,98):seal()
-    if u>.26:
-        for j in [0,1]:bleed(p,u-.24,1.37,-163+135*j,W,798+j)
-        wyrm(p,r*z,23-39*z,.21+.75*B(u,.36,2.43),u)
-    if u>.87:
-        dashlines(-19,53,.62,W)
-        glare(p[0]-r*76,p[1]-r*48,S(u,1.12,1.99),1.38,3)
-    jerk(u,.49,p,.99,-5,.73)
-    v.center=shift(p,-149,-23)
-    v.etch=1.36
-    if u>1.6:v.drag=(-38*S(u,1.68,2.28),8)
+    f=S(u,.04,1.07)
+    sky_shot(1,u,-6+14*f,.39)
+    x,y=826-94*f,269+18*f
+    rings(x,y,216,u,7,44,W)
+    bust(1,x,y,1.74,9-17*f,1,2,anger=1,shout=.65*f,look=9.5,wind=(-238,-94),bite=f,arm=False)
+    p=(1071-662*f,193+166*f+131*B(u,.03,1.09))
+    z=1.51+.57*f
+    thrown=S(u,.81,1.6)
+    j=shift(p,-795*thrown,81*thrown**2-167*thrown)
+    theta=-27+38*f-79*thrown
+    h=add(j,rot((0,-119*z),theta))
+    qink((1219,458),(966,714),shift(p,26,68),16,K)
+    wrist=add(p,rot((0,-119*z),-27+38*f))
+    limb(((1164,765),(899-268*f,452+58*f),wrist),1,3.28,0,'none' if u<.91 else 'open',(1.14,1.05,.91),1,-157)
+    if thrown>.02:
+        chainlink(h,shift(wrist,8,15),15,69*(1-thrown),1)
+    with at(*j,z,theta):
+        seal()
+        if u<.92:grasp()
+    jerk(u,.97,wrist,.63,154)
+    swing((783,456),399,57,213,uat(u,.18,1.46),29,.78,-8)
+    if u>1.08:v.drag=(-21*S(u,1.06,1.6),2)
+    leaves(v.t,26,226)
+
 def chase(b):
-    u=b-58.28
-    t=uat(u,0,2.65)
-    x=260-1274*t
-    st=roof(x+350-.97*215*t,.78-.18*B(t,.0,.99),601,13-23*t)
-    j=S(t,.54,.83)
-    a=st.guy(0,x,between(t,.45,.83,sprint(1.76*t),BLOCK),level=2,stage=1,flip=-1 if t<.619 else 1,turn=2,wind=(-327,68),gear=('claw','open'))
-    n=619-361*sat(t**1.8)
-    p=st.pt(x+n,-394-123*sin(5.11*t))
-    z=1.12+.76*j
-    chainlink(p,(1428,38),21,68+36*sin(t*13),1)
-    wyrm(p,z,-21+22*j,.76+.24*B(t,.1,1.31),u)
+    # The low camera does not pass the line joining the two fighters.
+    u=b-56.12
+    if u<.81:
+        skyfield(-u,.22,4)
+        t=uat(u,0,.83)
+        p=(1136-1121*t,348+211*(t-.63)**2)
+        z=1.64+1.86*B(t,0,1.12)
+        # The top of the seal points backwards in this view.
+        r=71+59*t
+        edge=add(p,rot((0,-110*z),r))
+        dashlines(-3,123,1.57,W)
+        chainlink(edge,(1478,159),16,48,1)
+        with at(*p,z,r):seal()
+        score(501,319,532,-3,48,1.12,K,166,12)
+        v.center=p;v.blur=.035
+        return
+    if u<3.44:
+        clawd.charge((u-.81)*1.05)
+        # The signet has gone past us. Its trailing links clear the lower edge.
+        if u<1.35:
+            chainlink((-220,417+618*(u-.81)),(1470,627+349*(u-.81)),23,76,1,27)
+        return
+    t=u-3.44
+    st=roof(-18-144*t,.65+.09*S(t,.4,1.51),596,-8,2,.22)
+    x=-544-56*t
+    a=st.guy(0,x,brace(between(t,.02,.85,WAIT,BLOCK),163),level=2,stage=1,turn=1,
+             gear=('guard','claw'),wind=(-256,-15))
+    r=281+867*(1-sat(t/1.33))
+    p=st.pt(r,-228)
+    # The signet reaches the guard before the much larger forepaw.
+    q=st.pt(x+162+951*(1-sat(t/.78)), -295+42*B(t,0,.96)-743*max(0,t-.8))
+    chainlink(q,shift(p,-122,-285),8,71,1)
+    with at(*p,st.z*.974,-5):clawd.emperor(2+t*.59,.84)
+    if t<.99:
+        contact(a,0,L(a.wrist(0),shift(q,-38,18),B(t,.27,1.25)),.75)
     a.draw()
-    for i in range(4):
-        chips(st.pt(246-280*i),u-.55*i,.69,235+i,13)
-    if t<.61:v.drag=(-9,0)
-    if t>.7:
-        swing(p,270,-212,-73,uat(t,.64,1),17,1,62)
-        v.blur=.059*S(t,.75,.99)
-    leaves(v.t,31,449)
+    with at(*q,st.z*1.07,98+t*194):seal()
+    buckle(q,t-.774,.85,-85,28,.61)
+    if t>.72:swing(a.ribs(),243,110,-68,uat(t,.7,1.49),14,.61)
+    chips(st.pt(r+113),t-.35,.84,64,14)
+    dashlines(-6,49,.91,W)
+
 def caught(b):
     u=b-60.89
-    if -.03<u<.116:
-        flarepaint((645,360),-27,87)
-        return
-    # Two palms follow independent arcs on the two jaws as he pries them apart.
-    p=(989,244-183*S(u,1.34,2.71))
-    z=3.53-.67*S(u,.45,2.64)
-    jaw=.28-.16*B(u,0,.91)+.51*S(u,.73,2.64)
-    a0=4-13*S(u,.32,2.32)
-    sky_shot(0,u*.3,-7,.49)
-    wyrm(p,z,a0,jaw,u,False)
-    def spot(pt,low):
-        return add(p,rot((pt[0]*z,pt[1]*z),a0-(jaw*47 if low else 0)))
-    target=spot((-118,1),0)
-    second=spot((-136,10),1)
-    c=Actor(0,271,533,between(u,.36,2.27,KNEEL,UP),1.53,1,-9,True,turn=2,level=2,stage=1,shout=S(u,.45,1.82),arms=(1.14,1.28),gear=('guard','guard'),roll=(-32,32),armover=False)
-    c.lock(0,shift(target,-54,36),1)
-    c.lock(1,shift(second,-65,-42),1)
-    c.draw()
-    for pt in (target,second):
-        buckle(pt,u-.18,.64,13,187,.54)
-        if u>.6:bleed(pt,(u-.6)*.67,.67,-157 if pt==target else 13,K,171,22)
-    if u>1.97:
-        v.center=c.head()
-        v.blur=.117*S(u,2.04,2.58)
-        wipe(uat(u,2.07,2.96),39,W)
-    v.fury=.58
+    k=S(u,-.03,.53)
+    press=S(u,.56,2.35)
+    # The left edge of the square paw remains between the palms while the boots skid.
+    scale=1.13+.48*press
+    track=-311*press-114*k
+    st=roof(track,scale,635+141*press,-7+14*press,2,.23)
+    ax=-201+track
+    brace_x=301-111*k-18*B(u,.95,2.37)+88*S(u,1.87,2.54)
+    p=st.pt(ax+brace_x,-329+47*k+64*press-154*S(u,1.78,2.59))
+    z=scale*1.59
+    origin=shift(p,389*z,4*z)
+    # The arm continues into Clawd's flank beyond the right edge.
+    with at(*origin,z):
+        P("M-226 -161 L165 -155 193 145 -211 155Z",H,K,5)
+        clawd.eye(-136,-74,1.14,0)
+        clawd.tab(-1)
+    q=brace(key(u,(0,BLOCK),(.55,BACK),(1.29,WAIT),(1.81,HOOK),(2.61,UP)),148)
+    a=st.guy(0,ax,q,level=2,stage=1,turn=2,gear=('guard','guard'),
+             arms=(1.02,1.18),roll=(-34,9),wind=(-321,-27),shout=k,rage=.62,armover=True)
+    for j in range(2):
+        dest=shift(p,(-47-10*j)*scale,(-42+91*j)*scale)
+        elbow=st.pt(ax+(59 if not j else -14),-282+88*j+56*press-111*S(u,1.82,2.52))
+        a.lock(j,L(a.wrist(j),dest,S(u,-.17,.21)),1,elbow)
+    a.draw()
+    if u<.25:
+        buckle(p,u-.11,1.32,168,731,.82)
+    if u>.12:
+        for m in (-1,1):
+            z0=st.pt(ax+m*145,0)
+            shower(z0,(u-.13)*.23,.73,34,.87,m+241,-172,37,771)
+            for i in range(8):
+                blade(shift(z0,i*5,-i*.8),shift(z0,312*press+i*8,-i*2),2.3,W if i%3 else K)
+    if u>1.21:
+        v.center=a.ribs()
+        v.blur=.066*S(u,1.46,2.45)
+        glare(*a.ribs(),S(u,1.59,2.53),1.07,-23)
+    v.fury=.4
+    score(735,407,446,1,58,.97,K,189,97)
+
 def lapel(b):
     u=b-63.5
     k=uat(u,0,1.75)
@@ -135,33 +165,46 @@ def lapel(b):
         v.fury=.59
         dashlines(-11,86,1.14)
 def waters(b):
+    """Match the leading edge of both silhouettes to a common impact plane."""
     u=b-65.24
-    t=uat(u,0,3)
-    sky_shot(0,.55,19-41*t,.26)
-    v.sun=(613,280,146)
-    dashlines(-12,77,.93,W)
-    p=(644,330)
-    z=.93+.63*t
-    left=(642-229*z-512*(1-sat(t/.6)),341+91*(1-t))
-    right=(684+186*z+542*(1-sat(t/.6)),311-87*(1-t))
-    for m,pt in [(-1,left),(1,right)]:
+    f=S(u,0,1.76)
+    recoil=S(u,1.83,2.94)
+    up=S(u,1.31,2.93)
+    sky_shot(0,.55,12-24*f,.23)
+    v.sun=(635,246,161)
+    dashlines(-12,74,.83,W)
+    point=(649,431)
+    gap=289*(1-f)+163*recoil
+    # The whale's snout is at +231. The outstretched square paw is at -404.
+    left=shift(point,-gap-248,22*(1-f)+59*recoil)
+    right=shift(point,gap+275,62*recoil)
+    for m,q in ((-1,left),(1,right)):
         for i in range(4):
-            a=shift(pt,-55*m,36+i*23)
-            rag(a,shift(a,m*192,55),shift(a,m*380,151*sin(u*4)),shift(a,m*678,213*sin(u*3)),18-i*3,69+i,u,m<1)
-    cetacean(left,z,-14+7*t,u)
-    wyrm(right,z,-21+11*t,1-.73*S(t,.5,.91),u)
-    for m in [-1,1]:
-        q=left if m<0 else right
-        a=Actor(m==1,*shift(q,-37*m,-110*z),between(t,0,.91,JUMP,STRETCH),z*.68,-m,-13*m,True,turn=2,stage=1,level=2,wind=(-325,13))
-        a.draw()
-        bleed(p,u-1.72,1.03,-90*m,K,81+m)
-    buckle(p,u-1.74,1.68,-14,73,1.24,1.23)
-    if u>1.83:
-        with at(640,360,1,-17):
-            rent((0,0),892*punch((u-1.86)/1.0),62,15,aspect=1,white=True)
-        v.blur+=.031+.22*S(u,2.61,2.92)
-        v.center=p
-    leaves(v.t,41,277,88)
+            a=shift(q,55*m,24*i)
+            rag(a,shift(q,m*215,22*i-27),shift(q,m*328,139*sin(u*3)),shift(q,m*647,126-48*i),17-i*3,69+i,u,m<0)
+    cetacean(left,1.098,-2-11*(1-f)-19*recoil,u)
+    with at(*right,.666,-5+16*recoil):
+        clawd.emperor(3+u*.45,.67,1,u<1.47)
+        if u>=1.47:clawd.saddle()
+    for m,pt in [(-1,left),(1,right)]:
+        if m>0 and u<1.47:continue
+        origin=shift(pt,-32 if m<0 else 5,-115 if m<0 else -207)
+        goal=(646+m*144,301)
+        pos=L(origin,goal,up)
+        pos=shift(pos,0,-86*B(u,1.25,2.96))
+        q=key(u,(0,KNEEL),(1.42,KNEEL),(1.89,SPRING),(2.33,JUMP),(2.94,HOOK))
+        hero=Actor(int(m>0),*pos,q,.606+.361*up,-m,16*m,True,turn=2,
+                   stage=int(m<0),level=2,wind=(-336,43),gear=('claw','fist'))
+        hero.draw()
+        bleed(point,u-1.72,1.03,-90*m,K,81+m)
+    buckle(point,u-1.74,1.68,-14,73,1.24,1.23)
+    if u>1.76:
+        with at(*point,1,-16):
+            rent((0,0),674*punch((u-1.75)/1.1),62,13,aspect=.66,white=True)
+        v.blur+=.024+.19*S(u,2.57,2.94)
+        v.center=(650,211)
+    leaves(v.t,38,266,88)
+
 def colliding(b):
     u=b-68.18
     z=2.63+.71*u
@@ -180,7 +223,6 @@ def colliding(b):
 def summon(b):
     if b<54.5:hook(b)
     elif b<56.12:cast(b)
-    elif b<58.28:awaken(b)
     elif b<60.89:chase(b)
     elif b<63.5:caught(b)
     elif b<65.24:lapel(b)
