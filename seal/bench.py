@@ -699,7 +699,35 @@ def shirtsleeve(p,z,m,elbow,wrist,kind='open',pitch=None,handed=1,magnify=1,bank
             fore(1)
         grip(kind,False,elbow,wrist,w3,handed,pitch)
 
-def click(u):
+@recorded
+def ada_die():
+    # White lettering on a soot-black brass slide. It fits the four ivory windows.
+    p="M-98 -22 L90 -22 98 -13 98 19 93 23 -89 23 -98 18Z"
+    P(p,D,K,2.93)
+    I("M-94 15 L-94 -18 88 -18 94 -13 94 17 63 19",1.37,H)
+    blade((-93,19),(73,19),1.85,G)
+    for m in (-1,1):
+        E(87*m,0,3.41,3.41,K,ASH,1.12)
+        seg(87*m-1.9,0,87*m+2,0,H,1.2)
+    with at(0,0,1,-.64):
+        # Engrave the counterforms too, so the label degrades with the metal.
+        I("M-58 -8 L-63 -12 -72 -12 -77 -7 -77 6 -73 11 -61 11 -58 9 -58 1 -67 1 M-49 11 L-49 -12 -37 -12 -33 -9 -33 -3 -37 0 -49 0 M-25 -12 L-7 -12 M-16 -12 L-16 11 M-3 2 L5 2",4.75,BONE)
+        I("M11 11 L19 -12 22 -12 30 11 M14 4 L27 4 M52 -13 L52 11 M51 -2 Q36 -10 36 4 Q36 15 51 9 M61 -4 Q76 -10 76 0 L76 11 M75 2 Q58 -1 61 8 Q63 14 76 8",4.5,BONE)
+        nib(34,-12,-13,6,.77,3,2.3,M)
+
+def open_die(pos,size,angle,t):
+    # A concealed slide throws from left to right only after the fourth click.
+    if t<=0:return
+    with at(*pos,size,angle):
+        with clip("M-102 -25 L103 -25 103 26 -102 26Z"):
+            with at(-202*(1-t),0):
+                ada_die()
+                if t<1:blade((88,-23),(94,27),4.85,W)
+
+def click(clock):
+    u=min(2.08,clock*1.22)
+    reveal=S(clock,1.65,2.04)
+    release=S(clock,1.86,2.62)
     arrive=S(u,-.12,.54)
     roll=S(u,.25,1.05)
     press=S(u,1.33,1.7)
@@ -711,9 +739,9 @@ def click(u):
     z=1.54+.048*roll+.26*zoom
     witness(4,p,z,.36+u*.39,1,-4+5*roll,4+13*roll-3*press)
     # Both of his hands stay on the shackle. The thumb works the spring tab.
-    k=(611+94*arrive-4*zoom,591-46*arrive-152*zoom)
-    s=1.44+.45*arrive+1.14*zoom
-    ang0=16-22*arrive+7*press
+    k=(611+94*arrive-4*zoom-37*release,591-46*arrive-152*zoom+12*release)
+    s=1.44+.45*arrive+1.14*zoom+.151*release
+    ang0=16-22*arrive+7*press-4.2*release
     def point(x,y):
         return add(k,rot((x*s,y*s),ang0))
     left=point(-127,45);right=point(132,34)
@@ -728,6 +756,7 @@ def click(u):
                 nib(-4,9,-41,16,1.12,5,2.7,M)
     charge=4*S(u,1.58,2.04)
     latch(k,s,charge,(-316,284-75*arrive),(1632,692-329*arrive),ang0)
+    open_die(k,s,ang0,reveal)
     with at(*k,s,ang0):
         with at(69,-38,1,-7-72*press):
             P("M-12 4 L-12 -36 -21 -42 -21 -55 19 -55 17 -42 9 -39 11 6Z",K,H,2.62)
@@ -756,7 +785,7 @@ def click(u):
                     E(x,0,17,17,W)
     if u>.71:
         # Just short. His index almost touches the descending switch.
-        reach=S(u,.81,1.67)-.52*S(u,1.78,2.29)
+        reach=S(u,.81,1.67)-.82*S(clock,1.51,2.22)
         tip=shift(point(*toggle),-478+412*reach,-59+56*reach)
         w=shift(tip,-258,17)
         limb(((-571,241),(-226,488),w),1,2.77,1,'point',(1.03,1.19,1.01),1,4)
@@ -765,7 +794,11 @@ def click(u):
     v.center=k
     if u<.39:v.drag=(-14*(1-arrive),-4)
     v.etch+=.18;v.fury+=.17
-    if u>1.87:v.blur=.108*S(u,1.89,2.27)
+    if clock>1.67:
+        glare(*point(-78+137*reveal,-18),S(clock,1.72,2.31),.8,ang0)
+    # Show the finished nameplate sharply while the black sleeve recoils.
+    v.blur+=.041*B(clock,1.66,2.07)
+    v.drag=(0,9*B(clock,2.53,2.76))
 
 def reopened(u):
     f=S(u,.06,.68)
@@ -813,7 +846,9 @@ def reopened(u):
     d=st.guy(1,dx,q,flip=1,turn=0 if u<.5 else 2,broken=1,gear=('claw','open'),level=3,
              wind=(-247-113*run,73*sin(3*u)),shout=.9,gaze=9)
     tip=d.wrist(1)
-    latch(shift(tip,-186*z,161*z),.67*z,4,st.pt(dx-714,18),tip,-21)
+    catch=shift(tip,-186*z,161*z)
+    latch(catch,.67*z,4,st.pt(dx-714,18),tip,-21)
+    open_die(catch,.67*z,-21,1)
     d.draw()
     if u>.72:
         chips(st.pt(dx-54),u-.72,z*.58,119,21)
@@ -829,8 +864,8 @@ def reopened(u):
     v.fury+=.19
 
 def restore(u):
-    if u<2.13:click(u)
-    else:reopened(u-2.13)
+    if u<2.68:click(u)
+    else:reopened((u-2.68)*(1.87/1.32))
 
 
 def welcome(u):
