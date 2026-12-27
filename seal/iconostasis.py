@@ -69,6 +69,9 @@ def tablet(b):
     v.mode=3;v.still=1.;v.glow=0;v.dark=.21
     v.etch=1.13;v.fury=.13;v.grade=.14
     v.center=(649,292)
+    woodcut()
+
+def woodcut():
     canvas()
     # A serene three-quarter-length sovereign behind the court.
     bust(0,405,214,1.24,-3,0,3,look=.6,anger=.74,beast=.18,shine=.31,lid=.08,clothes=1)

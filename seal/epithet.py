@@ -1,8 +1,8 @@
 """Static intertitle. The only words in the picture."""
 from ink import *
 
-ZH='朕叫你封号，谁叫你封圣了？'
-JA='アカウントを止めろとは言ったが、誰が聖人にしろと言った？'
+ZH='我让你封他的号，谁让你给他封圣了？'
+JA='アカウントを凍結しろって言ったんだ。誰が聖人にしろって言った？'
 
 def letterface(lang,text,size):
     win=Path('/mnt/c/Windows/Fonts')

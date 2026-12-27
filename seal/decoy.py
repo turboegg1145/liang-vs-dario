@@ -177,8 +177,33 @@ def third(b):
         for j in range(3):
             bleed(p,u,1.23,-177+76*j,W if j==1 else K,210+j,38)
     v.etch+=.38
-    if u>.27:
-        rect(-4,-2,1294,728,alpha(K,.87*S(u,.27,.57)))
+    if u>.075:
+        # The front edge of the writ is the white line thrown up by the impact.
+        # The leading corner uncurls before the engraved face is seen.
+        from iconostasis import woodcut
+        f=sat((u-.08)/.416)
+        n=1-(1-f)**1.4
+        y=582-715*n
+        curl=(1-n)*415+39
+        h=49+42*B(f,0,.94)
+        l,r=570-792*n,580+884*n
+        edge=f"M{l} {y+curl} Q{213+300*(1-n)} {y-35} 574 {y} Q{876-256*(1-n)} {y+48} {r} {y+curl*1.84}"
+        shape=edge+f" L{r+130} 833 {l-129} 833Z"
+        P(shape,W,K,6)
+        with clip(shape):
+            z=.64+.36*n
+            with at(576-576*z,y*(1-n),z,-12*(1-n)):
+                woodcut()
+        P(edge+f" Q{906-274*(1-n)} {y+h} 576 {y+h} Q{213+310*(1-n)} {y+h*.65} {l} {y+curl}Z",H,K,3.8)
+        I(edge,3.7,K)
+        qink((l,y+curl),(488,y+29),(581,y+14),4,W)
+        v.drag=(0,-38*B(u,.08,.48))
+        v.shake=tuple(q*(1-n) for q in v.shake)
+        v.fury=mix(v.fury,.14,n)
+        v.etch=mix(v.etch,1.1,n)
+        v.tilt*=1-n
+        v.blur*=1-n
+
 def decoy(b):
     if b<130.39:reveal(b)
     elif b<132.48:check(b)
