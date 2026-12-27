@@ -6,11 +6,14 @@ from uika import pool
 from deluge import shoulder_throw
 
 def reflection(f):
-    # The pressure of the right paw in the puddle causes the outward ring.
-    planview((-103,74),-3,1.19,(640,326),.24)
+    # Cut on the lion, matching the previous and next stamp in screen space.
+    planview((-103,74),-3,1.19,(640,326),.22)
+    rent((450,583),257,21,8,aspect=.48)
     pool(f)
-    floor_shadow(363,610,1,155,21,.8)
-    with at(365,612,1.68,-6):seal(1)
+    near=B(f,7,23)
+    x,y=591,601
+    floor_shadow(x,y,1,163,25,.8)
+    with at(x,y,2.06,-1):seal(1)
     for m in (-1,1):
         x=639+536*m
         y=38-56*(1-S(f,6,12)) if m==-1 else 113
@@ -19,6 +22,8 @@ def reflection(f):
     v.etch=1.07
     v.center=(684,311)
     v.focus=.21
+    v.shake=(-13*near,7*near)
+    v.tilt+=3*(1-near)
 
 def collect(f):
     lower=S(f,-.5,7)

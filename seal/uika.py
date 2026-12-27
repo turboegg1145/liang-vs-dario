@@ -1,6 +1,6 @@
 """An ink-pool insert. The bob, asymmetric lace and gesture are from the supplied stills."""
 from ink import *
-from quill import cut
+from quill import cut,burr,stones
 from grips import digit
 from regalia import SALT, ASH, COAL
 
@@ -99,31 +99,115 @@ def echo(u):
                 x=-42+12*j
                 digit([(6,4+j*6),(x+12,-16+j*4),(x,-32+j*3),(x-2,-34+j*3)],6,False)
 
+# Source remains outside the repository. Coordinates are in a 992 x 558 gate.
+REF = Path(__file__).resolve().parents[1]/"refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg"
+SILHOUETTE = (
+    "M316 356 Q364 310 393 306 L405 263 Q400 250 403 239 "
+    "C412 213 440 191 452 138 L459 93 Q466 61 491 41 "
+    "Q516 19 554 23 Q604 17 631 54 C656 89 661 194 646 243 "
+    "L635 260 628 267 630 235 622 240 615 289 611 317 "
+    "L615 327 614 359 529 359 524 407 308 402 Z"
+)
+# Sample a real cel through the water, with a wave moving out from the paw.
+# Work in linear offsets in the terrace plane, then filter to four ink values.
+REFLECT = """
+uniform shader cel;
+uniform float2 dims;
+uniform float u;
+half light(float2 p){
+    half3 c=cel.eval(p*dims).rgb;
+    // Keep the violets in the eyes a stop darker when printed in monochrome.
+    return dot(c,half3(0.25,0.62,0.13))-.91*max(0.,c.b-c.g);
+}
+half4 main(float2 q) {
+    float2 d=(q-float2(441.,280.))*float2(1.,1.65);
+    float r=length(d);
+    float a=r-349.*u;
+    float f=exp(-.0004*a*a);
+    float pulse=f*sin(.168*a);
+    float2 p=q + float2(0.55*sin(q.y*.19+3.*u),0.) + pulse*float2(1.8,2.6);
+    half lum=light(p);
+    half mean=(light(p+float2(1.3,0))+light(p-float2(1.3,0))+
+               light(p+float2(0,1.05))+light(p-float2(0,1.05)))*.25;
+    half s=clamp(lum+2.12*(lum-mean),0.,1.);
+    half v=.025+.20*smoothstep(.09,.23,s)+.23*smoothstep(.275,.42,s)+
+           .26*smoothstep(.49,.69,s)+.194*smoothstep(.78,.89,s);
+    // Fine offset hatching fades in the paper-white portions of the hair.
+    float line=sin(q.x*.45+q.y*1.31+sin(.35*q.x));
+    v-=.092*smoothstep(.7,.97,line)*smoothstep(.04,.2,s)*(1.-smoothstep(.63,.84,s));
+    v+=.125*smoothstep(.42,.97,pulse);
+    return half4(half3(clamp(v,0.,1.)),1);
+}
+"""
+
+@lru_cache(1)
+def source():
+    if not REF.is_file():
+        return None       # Reproducible pen-drawn version for a source-only checkout.
+    pic=sk.Image.MakeFromEncoded(sk.Data.MakeFromFileName(str(REF)))
+    if pic is None or abs(pic.width()/pic.height()-16/9)>.01:
+        raise ValueError("Unrecognised Uika still "+str(REF))
+    effect=sk.RuntimeEffect.MakeForShader(REFLECT)
+    builder=sk.RuntimeShaderBuilder(effect)
+    builder.setChild("cel",pic.makeShader(samplingOptions=sk.SamplingOptions(sk.FilterMode.kLinear)))
+    builder.setUniform("dims",sk.V2(pic.width()/992,pic.height()/558))
+    return builder
+
+def waterlight(u):
+    brush=source()
+    if brush is None:
+        with at(0,13,1.72,1,1.51):
+            echo(u)
+        return
+    brush.setUniform("u",float(u))
+    with at(4,-8,2.08,3,1.76):
+        with at(-550,-160):
+            v.c.drawPath(path(SILHOUETTE),sk.Paint(Shader=brush.makeShader(),AntiAlias=True))
+            I(SILHOUETTE,2.73,K)
+            # Brush tails at the edge of the reflection run back into the pool.
+            blade((458,107),(473,59),1.9,ASH)
+            blade((451,145),(429,189),1.81,G)
+            blade((413,228),(398,259),1.7,H)
+            blade((599,39),(622,60),1.7,ASH)
+            blade((644,250),(638,272),1.62,G)
+            blade((401,151),(528,150),1.42,K)
+            blade((598,253),(679,249),1.31,K)
+
 def pool(frame):
-    """Ink still in the joints of the terrace. One expanding ripple erases the face."""
+    """A brief reflection occupying only the irregular footprint of the spilled ink."""
     u=S(frame,7,24)
     t=frame-7
-    with at(726,313,1,-4):
+    with at(755,298,1,-4):
         water="M-599 45 Q-423 6 -444 -38 L-524 -93 -366 -107 -366 -171 -295 -172 Q-371 -286 -72 -253 L61 -299 172 -249 394 -250 336 -221 428 -192 376 -143 523 -125 423 -76 561 -11 353 28 432 68 505 110 326 124 310 164 458 174 207 222 255 263 38 273 -194 237 -232 206 -418 211 -367 187 -516 155 -391 89Z"
+        g=rnd(4327)
+        for x,y,m in [(-502,-126,-1),(-292,-221,-1),(422,-139,1),(368,159,1),
+                      (-475,46,-1),(136,211,1),(-309,198,-1),(-404,109,-1)]:
+            burr(x,y,m*92,-18,9,g,2.63,K,6.03)
+            stones(g,x+43*m,y+33,137,76,27,D)
+            for j in range(11):
+                a,b=x+g.uniform(4,154)*m,y+g.uniform(-25,36)
+                E(a,b,g.uniform(3,11),g.uniform(1.1,4),K)
         P(water,K,K,8)
         with clip(water):
-            with at(0,13,1.72,1,1.51):
-                echo(u)
+            waterlight(u)
             g=rnd(711)
             for i in range(27):
                 x=g.uniform(-556,433)
                 y=g.uniform(-243,268)
                 blade((x,y),(x+g.uniform(77,316),y-3),2.2,alpha(ASH,.69))
-            # A few specular cuts across the reflection, never an inserted rectangle.
-            for i in range(5):
-                r=53+i*112+72*u
-                ring(103,36,r*1.61,r*.48,alpha(W,.61) if i in (1,3) else alpha(K,.83),2.53 if i%2 else 6.17)
-            fade=1-S(t,-.5,2)*S(t,17,12)
-            rect(-656,-327,667,350,alpha(K,.72*fade+.13))
+            # The small ellipses originate at the metal base beneath her chin.
+            for i in (0,1,2,3):
+                r=66+93*i+86*u
+                ring(-218,215,r*1.54,r*.43,alpha(W,.41) if i in (0,3) else alpha(K,.71),2.5 if i%2 else 5.2)
+            qink((-574,-98),(-132,-134),(390,-114),2,alpha(W,.4))
+            qink((-417,-192),(13,-217),(433,-212),3,alpha(K,.84))
+            fade=1-S(t,-.93,2)*S(t,17,12)
+            rect(-656,-327,667,350,alpha(K,.71*fade+.06))
             if t>10:
-                h=(t-10)*97
-                ring(-375,52,h,h*.33,K,31)
-                ring(-375,52,h+61,(h+61)*.34,W,8)
-    for a in (-1,1):
-        qink((68,371+40*a),(366,261+69*a),(1197,415+62*a),3.32,G)
+                h=(t-10)*112
+                ring(-218,215,h,h*.47,K,21)
+                ring(-218,215,h+25,(h+25)*.47,G,3)
+                ring(-218,215,h+48,(h+48)*.47,W,6.8)
+    qink((162,218),(244,184),(492,193),2.07,H)
+    qink((1036,429),(1161,409),(1250,425),2.61,G)
 
