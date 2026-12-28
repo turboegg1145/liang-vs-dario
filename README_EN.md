@@ -112,10 +112,10 @@ See [`.env.example`](.env.example). You can override CJK fonts via `SEAL_ZH_FONT
 .venv/bin/python seal/check.py
 ```
 
-This repository ships source code and documentation only (no copyrighted music, commercial fonts, external reference photos, or compiled MP4s):
-- All characters, props, and sound effects (`seal/foley.py`) are 100% procedurally generated in code.
-- The optional ink-pool cameo (`refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg`) automatically falls back to a pure-code hand-inked drawing in `seal/uika.py` when absent.
-- Without a music file, `seal/build.py` still produces the complete silent 1080p animation.
+Kept as a lean, pure-code repository—ready to render frames, full silent video, and procedural foley right out of the box:
+- Every character, prop, shader pass, and physical sound effect (`seal/foley.py`) is 100% generated in code with zero bitmap assets required.
+- The ink-pool cameo in `seal/uika.py` ships with a built-in pure-code hand-inked version (and automatically composites a local `refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg` into the water-ripple shader if present).
+- Point `--music` to your local track for the final mix, or run `seal/build.py` directly for the complete 1080p silent master.
 
 ## Shot Index
 

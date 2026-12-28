@@ -170,7 +170,7 @@ def check_optional_assets() -> None:
     else:
         status(
             "INFO",
-            "未提供 refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg（正常：墨池倒影会自动回退为代码绘制造型）",
+            "墨池倒影将使用 seal/uika.py 内置纯代码手绘版本（如需水波贴图合成，可自行放置 refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg）",
         )
 
 
