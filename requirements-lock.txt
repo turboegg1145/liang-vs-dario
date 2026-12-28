@@ -1,0 +1,10 @@
+# Exact transitive Python 3.12 dependency lock for 《封号 · 七棺篇》V2
+# Verified on Ubuntu 24.04.5 LTS (x86_64) + Python 3.12.3
+glcontext==3.3.0
+glfw==2.11.1
+moderngl==5.13.0
+numpy==2.5.4
+opencv-python==5.1.0.95
+pillow==12.3.0
+pybind11==3.1.0
+skia-python==144.1

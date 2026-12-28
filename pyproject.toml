@@ -1,0 +1,18 @@
+[project]
+name = "liang-vs-dario-seal-v2"
+version = "2.0.0"
+description = "梁武锋 vs 神皇达里奥《封号 · 七棺篇》V2 — Python + Skia + ModernGL + GLSL 逐帧手绘黑白动画源码与可复现渲染环境"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "skia-python==144.1",
+    "moderngl==5.13.0",
+    "glfw==2.11.1",
+    "numpy==2.5.4",
+    "Pillow==12.3.0",
+]
+
+[project.optional-dependencies]
+verify = [
+    "opencv-python==5.1.0.95",
+]

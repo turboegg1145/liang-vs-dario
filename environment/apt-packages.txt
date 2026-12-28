@@ -1,0 +1,17 @@
+# Ubuntu 24.04 LTS (Noble Numbat) system dependencies for 《封号 · 七棺篇》V2
+python3
+python3-venv
+python3-pip
+ffmpeg
+fonts-noto-cjk
+libegl1
+libgl1
+libglx0
+libx11-6
+libxrandr2
+libxinerama1
+libxcursor1
+libxi6
+libwayland-client0
+libxkbcommon0
+libexpat1
