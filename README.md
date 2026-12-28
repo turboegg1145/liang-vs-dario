@@ -14,7 +14,7 @@
 
 本版从首版 `v1.0.0` 分出，保留第一版的节拍和关键姿势。动画以 Skia 路径、手绘关键姿势、关节逆运动学和 OpenGL 着色器绘制，NVIDIA GPU 完成光栅化、合成和 NVENC 编码，CPU 负责构造绘图指令、物理拟音合成和混音。
 
-[分镜入口](seal/scene.py) · [全片梗与出处大全](梗与出处.md) · [English Meme Guide](MEMES_EN.md) · [外部资源清单](外部资源.md) · [验收基线数据](checks.json) · [环境自检脚本](scripts/check_env.py)
+[分镜入口](seal/scene.py) · [全片梗与出处大全](梗与出处.md) · [English Meme Guide](MEMES_EN.md) · [外部资源清单](外部资源.md) · [验收基线数据](checks.json) · [环境自检脚本](scripts/check_env.py) · [MITNC-1.0](LICENSE)
 
 ## 画面预览（纯源码渲染抽帧）
 
@@ -187,3 +187,7 @@ docker run --rm --gpus all \
 `seal/build.py` 根据帧数、分辨率和时长跳过已有分段。改过画面后用 `--force --chunks 16 17` 指定受影响的分段；分段齐备后会自动合并。仅改画面时，若已有匹配的混音，可用 `seal/finish.py --reuse-audio`。若改动时长或节拍，需重新混音。
 
 `seal/check.py` 逐包核对视频时间戳，检查封装前后的音轨是否一致，通过 NVIDIA 硬件解码复核全片帧数、色度和异常空帧，并跟踪奥义图中四处画面特征及两行字幕。交付实测结果见 [`checks.json`](checks.json)，重新运行时写入 `.work/seven/ink1920/`。
+
+## 许可协议
+
+本项目采用 **[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)**（`LicenseRef-MITNC-1.0`）。

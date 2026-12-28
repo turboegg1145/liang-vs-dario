@@ -16,7 +16,7 @@ A black-and-white parody action short **drawn entirely in Python, Skia paths, in
 - **Content note**: Contains rapid cuts and brief high-contrast black-and-white impact flashes.
 - **Want to get every joke?**: Read [**MEMES_EN.md**](MEMES_EN.md) for a full, fact-checked breakdown of every Chinese AI meme, December 2026 `#DeClaude` cameo, animal joke, and anime Easter egg.
 
-[Timeline Entry (`seal/scene.py`)](seal/scene.py) · [English Meme Guide (`MEMES_EN.md`)](MEMES_EN.md) · [External Assets (`EXTERNAL_ASSETS.md`)](EXTERNAL_ASSETS.md) · [Verification Baseline (`checks.json`)](checks.json) · [Env Preflight (`scripts/check_env.py`)](scripts/check_env.py)
+[Timeline Entry (`seal/scene.py`)](seal/scene.py) · [English Meme Guide (`MEMES_EN.md`)](MEMES_EN.md) · [External Assets (`EXTERNAL_ASSETS.md`)](EXTERNAL_ASSETS.md) · [Verification Baseline (`checks.json`)](checks.json) · [Env Preflight (`scripts/check_env.py`)](scripts/check_env.py) · [MITNC-1.0](LICENSE)
 
 ## Preview Stills (Pure Source-Code Renders)
 
@@ -139,3 +139,7 @@ Frame indices start at `0` (`seal/scene.py`). Beat `0` lands at `1.25s` on a sha
 ## Re-rendering & QA
 
 `seal/build.py` skips valid cached chunks; pass `--force --chunks 16 17` to re-render edited segments only. `seal/check.py` audits packet timestamps, audio SHA-256 integrity, NVDEC full-length frame count, zero-chroma compliance, and subpixel rostrum/subtitle stability (baseline results in [`checks.json`](checks.json)).
+
+## License
+
+Released under the **[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)** (`LicenseRef-MITNC-1.0`).
