@@ -97,7 +97,7 @@ The entire 2-minute animation plays out this single pun: "God Emperor" Dario sla
 - **The Visual Punchline (`01:39`)**:
   - Right after Dario hurls the cursed starburst seal into a spilled pool of black ink—and one split second before Golden Retriever Clawd dives in to retrieve it—**Uika's iconic *"saki-chan~"* golden-retriever face ripples across the surface of the ink pool**, with concentric waves radiating directly out from the seal's base!
   - In a single beat, Dario's earnest "Claude = golden retriever" quote collides head-on with anime's most unhinged golden retriever.
-  - `seal/uika.py` ships with a built-in pure-code hand-inked reflection (bob hair + lace eye-mask) that renders right out of the box—and if a local image is placed at `refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg`, the water-ripple shader composites it automatically.
+  - `refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg` is the sole runtime visual external asset in the entire film (see [`EXTERNAL_ASSETS.md`](EXTERNAL_ASSETS.md)); only this shot carries a code-drawn substitute in `seal/uika.py` when absent.
 
 ---
 

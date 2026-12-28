@@ -14,7 +14,7 @@ A black-and-white parody action short **drawn entirely in Python, Skia paths, in
 - **Content note**: Contains rapid cuts and brief high-contrast black-and-white impact flashes.
 - **Want to get every joke?**: Read [**MEMES_EN.md**](MEMES_EN.md) for a full, fact-checked breakdown of every Chinese AI meme, December 2026 `#DeClaude` cameo, animal joke, and anime Easter egg.
 
-[Timeline Entry (`seal/scene.py`)](seal/scene.py) · [English Meme Guide (`MEMES_EN.md`)](MEMES_EN.md) · [Verification Baseline (`checks.json`)](checks.json) · [Env Preflight (`scripts/check_env.py`)](scripts/check_env.py)
+[Timeline Entry (`seal/scene.py`)](seal/scene.py) · [English Meme Guide (`MEMES_EN.md`)](MEMES_EN.md) · [External Assets (`EXTERNAL_ASSETS.md`)](EXTERNAL_ASSETS.md) · [Verification Baseline (`checks.json`)](checks.json) · [Env Preflight (`scripts/check_env.py`)](scripts/check_env.py)
 
 ## Preview Stills (Pure Source-Code Renders)
 
@@ -112,10 +112,10 @@ See [`.env.example`](.env.example). You can override CJK fonts via `SEAL_ZH_FONT
 .venv/bin/python seal/check.py
 ```
 
-Kept as a lean, pure-code repository—ready to render frames, full silent video, and procedural foley right out of the box:
-- Every character, prop, shader pass, and physical sound effect (`seal/foley.py`) is 100% generated in code with zero bitmap assets required.
-- The ink-pool cameo in `seal/uika.py` ships with a built-in pure-code hand-inked version (and automatically composites a local `refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg` into the water-ripple shader if present).
-- Point `--music` to your local track for the final mix, or run `seal/build.py` directly for the complete 1080p silent master.
+Because this is a pure-code animation, the repository contains source code and docs only. See [**EXTERNAL_ASSETS.md**](EXTERNAL_ASSETS.md) ([中文](外部资源.md)) for the full list of unuploaded external assets (music track, system fonts, the single visual external asset `refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg`, and pre-production design references).
+
+- Pass your local music file to `seal/finish.py --music`, or run `seal/build.py` directly for the silent 1080p master.
+- All sound effects (`seal/foley.py`) and every shot other than the `01:39` ink-pool insert are drawn purely in code.
 
 ## Shot Index
 

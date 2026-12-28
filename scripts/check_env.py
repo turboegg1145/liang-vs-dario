@@ -166,11 +166,11 @@ def check_fonts(loaded: dict[str, object]) -> bool:
 def check_optional_assets() -> None:
     uika_ref = ROOT / "refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg"
     if uika_ref.is_file():
-        status("INFO", f"已检测到可选参考图: {uika_ref.relative_to(ROOT)}")
+        status("OK", f"已检测到唯一画面外部资源: {uika_ref.relative_to(ROOT)}")
     else:
         status(
-            "INFO",
-            "墨池倒影将使用 seal/uika.py 内置纯代码手绘版本（如需水波贴图合成，可自行放置 refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg）",
+            "WARN",
+            "未放置唯一画面外部资源 refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg（详见 外部资源.md；缺此文件时仅 01:39 墨池倒影改由 seal/uika.py 代码绘制）",
         )
 
 

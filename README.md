@@ -12,7 +12,7 @@
 
 本版从首版 `v1.0.0` 分出，保留第一版的节拍和关键姿势。动画以 Skia 路径、手绘关键姿势、关节逆运动学和 OpenGL 着色器绘制，NVIDIA GPU 完成光栅化、合成和 NVENC 编码，CPU 负责构造绘图指令、物理拟音合成和混音。
 
-[分镜入口](seal/scene.py) · [全片梗与出处大全](梗与出处.md) · [English Meme Guide](MEMES_EN.md) · [验收基线数据](checks.json) · [环境自检脚本](scripts/check_env.py)
+[分镜入口](seal/scene.py) · [全片梗与出处大全](梗与出处.md) · [English Meme Guide](MEMES_EN.md) · [外部资源清单](外部资源.md) · [验收基线数据](checks.json) · [环境自检脚本](scripts/check_env.py)
 
 ## 画面预览（纯源码渲染抽帧）
 
@@ -125,11 +125,10 @@ docker run --rm --gpus all \
 .venv/bin/python seal/check.py
 ```
 
-仓库保持轻量纯源码结构，开箱即可直接渲染全片画面与物理拟音：
+本片为纯代码动画，仓库只包含源码与文档。未随仓库上传的外部资源（配乐、字体、唯一一张画面外部资源 `refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg` 及前期参考图）详见 [**外部资源清单（外部资源.md）**](外部资源.md)（[English](EXTERNAL_ASSETS.md)）。
 
-- 所有角色、道具、镜头特效与动作拟音（`seal/foley.py`）全部由纯代码实时生成，零位图依赖。
-- 三角初华的墨池倒影在 `seal/uika.py` 中内置了纯代码手绘版本，直接可渲；若本地放有 `refs/04_uika_golden_retriever/uika_saki_chan_meme.jpg`，会自动通过遮罩与水波着色器合成。
-- 配乐按 149.500 秒起原速截取 115.1 秒，结尾留 21 帧给断链落地与混响余韵。不接配乐也可直接用 `seal/build.py` 跑出完整 1080p 无声成片（`.work/seven/ink1920/picture.mp4`）。
+- 配乐由 `seal/finish.py --music` 指定，从 149.500 秒起按原速截取 115.1 秒，结尾留 21 帧给断链落地与混响；不混音时直接运行 `seal/build.py` 输出无声成片（`.work/seven/ink1920/picture.mp4`）。
+- 全部动作拟音由 `seal/foley.py` 合成；除 `01:39` 墨池倒影外，全片所有人物与场景均为纯代码路径绘制。
 
 ## 镜头索引
 
@@ -171,6 +170,8 @@ docker run --rm --gpus all \
 ├── README_EN.md           # English README (WIP)
 ├── 梗与出处.md            # 全片梗与出处大全（中文）
 ├── MEMES_EN.md            # Complete Meme & Reference Guide (English)
+├── 外部资源.md            # 未随仓库上传的外部资源清单（中文）
+├── EXTERNAL_ASSETS.md     # Unuploaded External Assets Manifest (English)
 ├── requirements.txt       # 根目录依赖入口（引用 seal/requirements.txt）
 ├── requirements-lock.txt  # 完整传递依赖锁定（Python 3.12）
 ├── pyproject.toml         # 项目元数据与依赖声明
