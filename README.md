@@ -2,7 +2,7 @@
 
 > **🚧 WIP / Work In Progress**：本仓库目前公开的是 **V2 阶段性完整源码与可复现渲染环境**，后续版本仍在持续制作与迭代中。
 >
-> **⚡ 制作模型**：本片由 **GPT-6.3 Astra（OpenAI Codex）** 制作。
+> **⚡ 制作说明**：本片由 **GPT-6.3 Astra（OpenAI Codex）** 制作。作者本人是个动画与图形学外行，全片的矢量作画、分镜机位、逆运动学（IK）骨骼动作、GLSL 着色器合成、物理拟音（Foley）以及逐帧品控脚本基本全由 GPT 自己写出来的，人类只负责提供想法、塞梗和看片提修改意见；作者本人的真实动画水平详见 [BV14QuwzZErT](https://www.bilibili.com/video/BV14QuwzZErT)。
 >
 > 🌐 **中文** | [**English README**](README_EN.md) · [**全片梗与出处大全（中文）**](梗与出处.md) · [**Complete Meme & Lore Guide (English, for X)**](MEMES_EN.md)
 

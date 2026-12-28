@@ -2,7 +2,7 @@
 
 > **🚧 WIP / Work In Progress**: This repository is a **V2 milestone snapshot** open-sourced early while newer cuts are still actively in production.
 >
-> **⚡ Built with GPT-6.3 Astra (OpenAI Codex)** — all animation code, GLSL shaders, and procedural foley in this film were built with **GPT-6.3 Astra**.
+> **⚡ Built with GPT-6.3 Astra (OpenAI Codex)**: Full disclosure—the author is a complete outsider to animation and graphics programming. Almost everything technical here (vector ink art, storyboarding & camera choreography, inverse kinematics (IK), GLSL shader compositing, procedural foley DSP, and automated frame QA) was built by **GPT-6.3 Astra** itself; the human only supplied ideas, memes, and review feedback. For the author's *actual* animation skill level, see [BV14QuwzZErT](https://www.bilibili.com/video/BV14QuwzZErT).
 >
 > 🌐 [**中文 README**](README.md) | **English** · [**Complete Meme & Lore Guide (English)**](MEMES_EN.md) · [**全片梗与出处大全（中文）**](梗与出处.md)
 
