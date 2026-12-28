@@ -2,6 +2,8 @@
 
 > **🚧 WIP / Work In Progress**：本仓库目前公开的是 **V2 阶段性完整源码与可复现渲染环境**，后续版本仍在持续制作与迭代中。
 >
+> **⚡ 制作模型**：本片由 **GPT-6.3 Astra（OpenAI Codex）** 制作。
+>
 > 🌐 **中文** | [**English README**](README_EN.md) · [**全片梗与出处大全（中文）**](梗与出处.md) · [**Complete Meme & Lore Guide (English, for X)**](MEMES_EN.md)
 
 > 我让你封他的号，谁让你给他封圣了？

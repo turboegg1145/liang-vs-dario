@@ -2,6 +2,8 @@
 
 > **🚧 WIP / Work In Progress**: This repository is a **V2 milestone snapshot** open-sourced early while newer cuts are still actively in production.
 >
+> **⚡ Built with GPT-6.3 Astra (OpenAI Codex)** — all animation code, GLSL shaders, and procedural foley in this film were built with **GPT-6.3 Astra**.
+>
 > 🌐 [**中文 README**](README.md) | **English** · [**Complete Meme & Lore Guide (English)**](MEMES_EN.md) · [**全片梗与出处大全（中文）**](梗与出处.md)
 
 > *"I told you to **ban his account**—who told you to **canonize him as a saint**?!"*  
