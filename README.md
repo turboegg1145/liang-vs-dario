@@ -1,4 +1,8 @@
-# 封号 · 七棺篇 V2
+# 封号 · 七棺篇 V2（WIP）
+
+> **🚧 WIP / Work In Progress**：本仓库目前公开的是 **V2 阶段性完整源码与可复现渲染环境**，后续版本仍在持续制作与迭代中。
+>
+> 🌐 **中文** | [**English README**](README_EN.md) · [**全片梗与出处大全（中文）**](梗与出处.md) · [**Complete Meme & Lore Guide (English, for X)**](MEMES_EN.md)
 
 > 我让你封他的号，谁让你给他封圣了？
 >
@@ -8,7 +12,7 @@
 
 本版从首版 `v1.0.0` 分出，保留第一版的节拍和关键姿势。动画以 Skia 路径、手绘关键姿势、关节逆运动学和 OpenGL 着色器绘制，NVIDIA GPU 完成光栅化、合成和 NVENC 编码，CPU 负责构造绘图指令、物理拟音合成和混音。
 
-[分镜入口](seal/scene.py) · [梗与出处](梗与出处.md) · [《达里奥》阅读题参考答案](《达里奥》阅读题参考答案.md) · [验收基线数据](checks.json) · [环境自检脚本](scripts/check_env.py)
+[分镜入口](seal/scene.py) · [全片梗与出处大全](梗与出处.md) · [English Meme Guide](MEMES_EN.md) · [验收基线数据](checks.json) · [环境自检脚本](scripts/check_env.py)
 
 ## 画面预览（纯源码渲染抽帧）
 
@@ -136,7 +140,7 @@ docker run --rm --gpus all \
 | 00:00 | 0–2 | `icon`、`prologue`、`stone`、`lever`、`signet` | 双话筒与噤声手势，第一、二印 |
 | 00:22 | 3 | `summon`、`clawd` | 巨型 Clawd 与缰链 |
 | 00:37 | 5–6 | `vault`、`menagerie`、`dafeiyu`、`ride` | 水豚、大肥鱼吃饭、四鸡、卡吕普索 |
-| 00:50 | 7–8 | `falling`、`decoy` | 扣腕、踩梁、借力翻身，替身与第三印 |
+| 00:50 | 7–8 | `falling`、`decoy` | 扣腕、踩梁、借力翻身，肥美达里奥替身与第三印 |
 | 01:00.40 | 9 | `iconostasis`、`epithet`、`rostrum` | 同一张奥义画轻缓移动，字幕单独固定 |
 | 01:03.17 | 10–12 | `petition`、`bench`、`seventh`、`asides` | 七棺，依次出场的小传，tibo 翻牌 |
 | 01:26 | 13–14 | `reversal`、`deluge` | 破棺、第四印与墨浪 |
@@ -163,13 +167,16 @@ docker run --rm --gpus all \
 │   ├── apt-packages.txt   # Ubuntu 24.04 系统级依赖清单
 │   └── Dockerfile         # NVIDIA Linux 容器化复现环境
 ├── docs/previews/         # 纯源码渲染抽帧预览
+├── README.md              # 中文说明（WIP）
+├── README_EN.md           # English README (WIP)
+├── 梗与出处.md            # 全片梗与出处大全（中文）
+├── MEMES_EN.md            # Complete Meme & Reference Guide (English)
 ├── requirements.txt       # 根目录依赖入口（引用 seal/requirements.txt）
 ├── requirements-lock.txt  # 完整传递依赖锁定（Python 3.12）
 ├── pyproject.toml         # 项目元数据与依赖声明
 ├── .env.example           # 字体与显示会话环境变量模板
 ├── checks.json            # V2 成片交付实测验收报告
-├── 梗与出处.md            # 全片典故、人物小传与二创考据
-└── 《达里奥》阅读题参考答案.md
+└── 《达里奥》阅读题参考答案.md  # 作者另作的独立玩梗彩蛋（与本片剧情无关）
 ```
 
 ## 重渲与验收
